@@ -375,9 +375,16 @@ const MapComponentBase: React.FC<MapComponentProps> = ({
   // Register global window helper functions for interactive popup buttons
   useEffect(() => {
     (window as any).__gis_open_detail = (layerId: string, featureIndex: number) => {
+      clickedFromMapRef.current = Date.now();
       const targetLayer = layersRef.current.find(l => l.id === layerId);
-      if (targetLayer && callbacksRef.current.onOpenDetailModal) {
-        const feat = targetLayer.data.features[featureIndex] || targetLayer.data.features[0];
+      if (
+        targetLayer &&
+        callbacksRef.current.onOpenDetailModal &&
+        Number.isInteger(featureIndex) &&
+        featureIndex >= 0 &&
+        featureIndex < targetLayer.data.features.length
+      ) {
+        const feat = targetLayer.data.features[featureIndex];
         if (feat) {
           callbacksRef.current.onOpenDetailModal(feat);
         }
@@ -385,9 +392,16 @@ const MapComponentBase: React.FC<MapComponentProps> = ({
     };
 
     (window as any).__gis_open_feature_inspector = (layerId: string, featureIndex: number) => {
+      clickedFromMapRef.current = Date.now();
       const targetLayer = layersRef.current.find(l => l.id === layerId);
-      if (targetLayer && callbacksRef.current.onOpenFeatureInspector) {
-        const feat = targetLayer.data.features[featureIndex] || targetLayer.data.features[0];
+      if (
+        targetLayer &&
+        callbacksRef.current.onOpenFeatureInspector &&
+        Number.isInteger(featureIndex) &&
+        featureIndex >= 0 &&
+        featureIndex < targetLayer.data.features.length
+      ) {
+        const feat = targetLayer.data.features[featureIndex];
         if (feat) {
           callbacksRef.current.onOpenFeatureInspector(feat, layerId, featureIndex);
         }
@@ -405,8 +419,13 @@ const MapComponentBase: React.FC<MapComponentProps> = ({
     (window as any).__gis_copy_props = (layerId: string, featureIndex: number) => {
       try {
         const targetLayer = layersRef.current.find(l => l.id === layerId);
-        if (targetLayer) {
-          const feat = targetLayer.data.features[featureIndex] || targetLayer.data.features[0];
+        if (
+          targetLayer &&
+          Number.isInteger(featureIndex) &&
+          featureIndex >= 0 &&
+          featureIndex < targetLayer.data.features.length
+        ) {
+          const feat = targetLayer.data.features[featureIndex];
           if (feat && feat.properties) {
             navigator.clipboard.writeText(JSON.stringify(feat.properties, null, 2));
             // Show brief visual notice
@@ -706,6 +725,19 @@ const MapComponentBase: React.FC<MapComponentProps> = ({
         serviceLayersRef.current.delete(layer.id);
       }
 
+      // Map each original feature (and its properties reference) to its exact index in layer.data.features
+      // without mutating GeoJSON objects or polluting properties
+      const originalFeatureIndexMap = new WeakMap<GeoJSON.Feature, number>();
+      const originalPropsIndexMap = new WeakMap<object, number>();
+      (layer.data.features || []).forEach((origFeat, idx) => {
+        if (origFeat && typeof origFeat === 'object') {
+          originalFeatureIndexMap.set(origFeat, idx);
+          if (origFeat.properties && typeof origFeat.properties === 'object' && !originalPropsIndexMap.has(origFeat.properties)) {
+            originalPropsIndexMap.set(origFeat.properties, idx);
+          }
+        }
+      });
+
       // Filter features
       const filtered = filterFeatures(layer.data.features, layer.filters);
       if (filtered?.length === 0) {
@@ -713,8 +745,24 @@ const MapComponentBase: React.FC<MapComponentProps> = ({
         return;
       }
 
-      // Filter out invalid geometries so Leaflet does not crash
-      const validFeatures = filterValidGeoJsonFeatures(filtered);
+      // Filter out invalid geometries so Leaflet does not crash, preserving exact original index per sanitized clone
+      const sanitizedFeatureIndexMap = new WeakMap<GeoJSON.Feature, number>();
+      const validFeatures: GeoJSON.Feature[] = [];
+      for (const filteredFeat of filtered) {
+        const origIdx =
+          originalFeatureIndexMap.get(filteredFeat) ??
+          (filteredFeat?.properties && typeof filteredFeat.properties === 'object'
+            ? originalPropsIndexMap.get(filteredFeat.properties)
+            : undefined);
+        const cleanedList = filterValidGeoJsonFeatures([filteredFeat]);
+        if (cleanedList.length > 0) {
+          const cleanedFeat = cleanedList[0];
+          validFeatures.push(cleanedFeat);
+          if (origIdx !== undefined) {
+            sanitizedFeatureIndexMap.set(cleanedFeat, origIdx);
+          }
+        }
+      }
       if (validFeatures?.length === 0) {
         layerSignaturesRef.current.set(layer.id, signature);
         return;
@@ -746,7 +794,13 @@ const MapComponentBase: React.FC<MapComponentProps> = ({
           });
         },
         onEachFeature: (feature: any, leafletLayer: any) => {
-          const featureIndex = Math.max(0, layer.data.features.indexOf(feature));
+          const mappedIdx =
+            sanitizedFeatureIndexMap.get(feature) ??
+            originalFeatureIndexMap.get(feature) ??
+            (feature?.properties && typeof feature.properties === 'object'
+              ? originalPropsIndexMap.get(feature.properties)
+              : undefined);
+          const featureIndex = mappedIdx !== undefined ? mappedIdx : layer.data.features.indexOf(feature);
 
           // Bind popup lazily to avoid generating heavy HTML tables upfront
           leafletLayer.bindPopup(() => {
@@ -770,7 +824,8 @@ const MapComponentBase: React.FC<MapComponentProps> = ({
             }
 
             if (callbacksRef.current.onFeatureClick) {
-              callbacksRef.current.onFeatureClick(feature, layer.id, featureIndex);
+              const originalFeature = featureIndex >= 0 ? (layer.data.features[featureIndex] ?? feature) : feature;
+              callbacksRef.current.onFeatureClick(originalFeature, layer.id, featureIndex);
             }
           });
 
