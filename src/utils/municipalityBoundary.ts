@@ -36,12 +36,73 @@ const MUNICIPALITY_ALIASES: Record<string, string[]> = {
   'LENCOS PAULISTA': ['LENCOIS PAULISTA'],
 };
 
+export interface MunicipalitySearchEntry {
+  name: string;
+  normalizedKey: string;
+  compactKey: string;
+  ibgeCode: string;
+  regiao: string;
+  ugrhi: string;
+  lat: number;
+  lon: number;
+  /** [southLat, northLat, westLon, eastLon] */
+  bbox: [number, number, number, number];
+}
+
 interface MunicipalityIndex {
   byKey: Map<string, GeoJSON.Feature>;
   byCompactKey: Map<string, GeoJSON.Feature>;
+  catalog: MunicipalitySearchEntry[];
 }
 
 let cachedIndexPromise: Promise<MunicipalityIndex> | null = null;
+let cachedCatalogSync: MunicipalitySearchEntry[] | null = null;
+
+function computeGeometryBounds(
+  geometry: GeoJSON.Geometry
+): [number, number, number, number] | null {
+  let minLat = Infinity;
+  let maxLat = -Infinity;
+  let minLon = Infinity;
+  let maxLon = -Infinity;
+
+  const visit = (coords: any): void => {
+    if (!Array.isArray(coords) || coords.length === 0) return;
+    if (typeof coords[0] === 'number' && typeof coords[1] === 'number') {
+      const lon = coords[0];
+      const lat = coords[1];
+      if (isFinite(lat) && isFinite(lon)) {
+        if (lat < minLat) minLat = lat;
+        if (lat > maxLat) maxLat = lat;
+        if (lon < minLon) minLon = lon;
+        if (lon > maxLon) maxLon = lon;
+      }
+      return;
+    }
+    for (const child of coords) {
+      visit(child);
+    }
+  };
+
+  if (geometry.type === 'GeometryCollection') {
+    for (const g of geometry.geometries || []) {
+      const b = computeGeometryBounds(g);
+      if (b) {
+        if (b[0] < minLat) minLat = b[0];
+        if (b[1] > maxLat) maxLat = b[1];
+        if (b[2] < minLon) minLon = b[2];
+        if (b[3] > maxLon) maxLon = b[3];
+      }
+    }
+  } else if ('coordinates' in geometry) {
+    visit(geometry.coordinates);
+  }
+
+  if (!isFinite(minLat) || !isFinite(maxLat) || !isFinite(minLon) || !isFinite(maxLon)) {
+    return null;
+  }
+  return [minLat, maxLat, minLon, maxLon];
+}
 
 /**
  * Normalizes a municipality name into a canonical uppercase ASCII key
@@ -74,6 +135,8 @@ async function loadMunicipalityIndex(): Promise<MunicipalityIndex> {
     const geojson = (await response.json()) as GeoJSON.FeatureCollection;
     const byKey = new Map<string, GeoJSON.Feature>();
     const byCompactKey = new Map<string, GeoJSON.Feature>();
+    const catalog: MunicipalitySearchEntry[] = [];
+    const seenCatalogKeys = new Set<string>();
 
     const features = Array.isArray(geojson?.features) ? geojson.features : [];
     for (const feature of features) {
@@ -99,9 +162,39 @@ async function loadMunicipalityIndex(): Promise<MunicipalityIndex> {
           byCompactKey.set(compact, feature);
         }
       }
+
+      const displayName = candidateNames[0];
+      if (displayName) {
+        const primaryKey = normalizeMunicipalityKey(displayName);
+        if (primaryKey && !seenCatalogKeys.has(primaryKey)) {
+          const bbox = computeGeometryBounds(feature.geometry);
+          if (bbox) {
+            seenCatalogKeys.add(primaryKey);
+            catalog.push({
+              name: displayName.trim(),
+              normalizedKey: primaryKey,
+              compactKey: primaryKey.replace(/\s+/g, ''),
+              ibgeCode: String(props['CÓDIGO IBGE'] || props.codigo_ibge || '').trim(),
+              regiao: String(
+                props['REGIÃO INTERMEDIÁRIA'] ||
+                props['MESORREGIÃO'] ||
+                props['REGIÃO IMEDIATA'] ||
+                ''
+              ).trim(),
+              ugrhi: String(props['UGRHI / BACIA HIDROGRÁFICA'] || '').trim(),
+              lat: (bbox[0] + bbox[1]) / 2,
+              lon: (bbox[2] + bbox[3]) / 2,
+              bbox,
+            });
+          }
+        }
+      }
     }
 
-    return { byKey, byCompactKey };
+    catalog.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+    cachedCatalogSync = catalog;
+
+    return { byKey, byCompactKey, catalog };
   })().catch((err) => {
     // Allow retry on subsequent calls if a transient network failure occurred
     cachedIndexPromise = null;
@@ -109,6 +202,28 @@ async function loadMunicipalityIndex(): Promise<MunicipalityIndex> {
   });
 
   return cachedIndexPromise;
+}
+
+/**
+ * Returns the cached SP municipality search catalog synchronously if already loaded, or null.
+ */
+export function getCachedMunicipalitySearchCatalogSync(): MunicipalitySearchEntry[] | null {
+  return cachedCatalogSync;
+}
+
+/**
+ * Lazily loads (reusing the same GeoJSON singleton cache) and returns all 645 SP municipalities
+ * with precomputed bounding boxes and centroids for instant search framing.
+ */
+export async function getMunicipalitySearchCatalog(): Promise<MunicipalitySearchEntry[]> {
+  if (cachedCatalogSync) return cachedCatalogSync;
+  try {
+    const index = await loadMunicipalityIndex();
+    return index.catalog;
+  } catch (err) {
+    console.warn('Não foi possível carregar catálogo municipal para busca:', err);
+    return [];
+  }
 }
 
 /**
