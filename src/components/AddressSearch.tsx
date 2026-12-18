@@ -1,177 +1,488 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Search, MapPin, X, Loader2, Map } from 'lucide-react';
+import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import { Search, MapPin, X, Loader2, Building2, Map as MapIcon } from 'lucide-react';
+import { GisLayer } from '../types/gis';
+import {
+  searchLocalMunicipalities,
+  searchLocalMunicipalitiesSync,
+  searchLocalProjects,
+  searchRemoteAddresses,
+  UnifiedSearchResult,
+} from '../utils/addressSearch';
 
 interface AddressSearchProps {
-  onFlyTo: (lat: number, lon: number, bbox?: [number, number, number, number]) => void;
+  layers: GisLayer[];
+  onFlyTo: (
+    lat: number,
+    lon: number,
+    bbox?: [number, number, number, number],
+    zoomHint?: number
+  ) => void;
 }
 
-export const AddressSearch: React.FC<AddressSearchProps> = ({ onFlyTo }) => {
+const DEBOUNCE_MS = 270;
+
+export const AddressSearch: React.FC<AddressSearchProps> = ({ layers, onFlyTo }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [query, setQuery] = useState('');
-  const [results, setResults] = useState<any[]>([]);
-  const [isSearching, setIsSearching] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
+  const [projectResults, setProjectResults] = useState<UnifiedSearchResult[]>([]);
+  const [municipalityResults, setMunicipalityResults] = useState<UnifiedSearchResult[]>([]);
+  const [addressResults, setAddressResults] = useState<UnifiedSearchResult[]>([]);
+  const [isSearchingRemote, setIsSearchingRemote] = useState(false);
+  const [hasSearchedRemote, setHasSearchedRemote] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
+
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const itemRefs = useRef<Map<number, HTMLButtonElement>>(new Map());
+  const abortControllerRef = useRef<AbortController | null>(null);
+  const debounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const munRequestSeqRef = useRef(0);
 
+  const cancelPendingRequests = useCallback(() => {
+    if (debounceTimerRef.current) {
+      clearTimeout(debounceTimerRef.current);
+      debounceTimerRef.current = null;
+    }
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+      abortControllerRef.current = null;
+    }
+  }, []);
+
+  const closeAndReset = useCallback(() => {
+    cancelPendingRequests();
+    setIsExpanded(false);
+    setQuery('');
+    setProjectResults([]);
+    setMunicipalityResults([]);
+    setAddressResults([]);
+    setIsSearchingRemote(false);
+    setHasSearchedRemote(false);
+    setActiveIndex(-1);
+  }, [cancelPendingRequests]);
+
+  // Auto-focus when opening the floating search box
   useEffect(() => {
-    if (isExpanded && inputRef.current) {
-      inputRef.current.focus();
+    if (isExpanded) {
+      const raf = requestAnimationFrame(() => {
+        inputRef.current?.focus();
+      });
+      return () => cancelAnimationFrame(raf);
     }
   }, [isExpanded]);
 
+  // Close on outside click or global Escape
   useEffect(() => {
+    if (!isExpanded) return;
+
     const handleClickOutside = (e: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setIsOpen(false);
-        setIsExpanded(false);
+        closeAndReset();
       }
     };
-    const handleKeyDown = (e: KeyboardEvent) => {
+    const handleGlobalKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setIsOpen(false);
-        setIsExpanded(false);
+        closeAndReset();
       }
     };
+
     document.addEventListener('mousedown', handleClickOutside);
-    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('keydown', handleGlobalKeyDown);
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
-      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('keydown', handleGlobalKeyDown);
     };
-  }, []);
+  }, [isExpanded, closeAndReset]);
 
-  const handleSearch = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    if (!query.trim()) return;
-    setIsSearching(true);
+  // Cleanup timers/requests on unmount
+  useEffect(() => {
+    return () => cancelPendingRequests();
+  }, [cancelPendingRequests]);
+
+  // Two-phase hybrid search: instant local + debounced remote with AbortController
+  useEffect(() => {
+    if (!isExpanded) return;
+
+    const trimmed = query.trim();
+    cancelPendingRequests();
+    setActiveIndex(-1);
+
+    if (trimmed.length < 2) {
+      setProjectResults([]);
+      setMunicipalityResults([]);
+      setAddressResults([]);
+      setIsSearchingRemote(false);
+      setHasSearchedRemote(false);
+      return;
+    }
+
+    // Phase 1 (0ms): Local projects + SP municipalities
+    const localProjects = searchLocalProjects(trimmed, layers, 5);
+    setProjectResults(localProjects);
+
+    const syncMuns = searchLocalMunicipalitiesSync(trimmed, 4);
+    if (syncMuns !== null) {
+      setMunicipalityResults(syncMuns);
+    } else {
+      const seq = ++munRequestSeqRef.current;
+      searchLocalMunicipalities(trimmed, 4).then((asyncMuns) => {
+        if (munRequestSeqRef.current === seq) {
+          setMunicipalityResults(asyncMuns);
+        }
+      });
+    }
+
+    // Phase 2 (debounced ~270ms): ViaCEP + Photon + Nominatim fallback
+    if (trimmed.length < 3) {
+      setAddressResults([]);
+      setIsSearchingRemote(false);
+      setHasSearchedRemote(false);
+      return;
+    }
+
+    setIsSearchingRemote(true);
+    setHasSearchedRemote(false);
+
+    debounceTimerRef.current = setTimeout(async () => {
+      const controller = new AbortController();
+      abortControllerRef.current = controller;
+
+      try {
+        const remote = await searchRemoteAddresses(trimmed, controller.signal);
+        if (!controller.signal.aborted) {
+          setAddressResults(remote);
+          setIsSearchingRemote(false);
+          setHasSearchedRemote(true);
+        }
+      } catch (err: any) {
+        if (err?.name !== 'AbortError' && !controller.signal.aborted) {
+          setAddressResults([]);
+          setIsSearchingRemote(false);
+          setHasSearchedRemote(true);
+        }
+      }
+    }, DEBOUNCE_MS);
+  }, [query, layers, isExpanded, cancelPendingRequests]);
+
+  // Grouped structure & flattened index for seamless keyboard navigation
+  const groupedSections = useMemo(() => {
+    const sections: Array<{
+      key: 'empreendimento' | 'municipio' | 'endereco';
+      label: string;
+      items: UnifiedSearchResult[];
+    }> = [];
+
+    if (projectResults.length > 0) {
+      sections.push({
+        key: 'empreendimento',
+        label: 'Empreendimentos do Mapa',
+        items: projectResults,
+      });
+    }
+    if (municipalityResults.length > 0) {
+      sections.push({
+        key: 'municipio',
+        label: 'Municípios (SP)',
+        items: municipalityResults,
+      });
+    }
+    if (addressResults.length > 0) {
+      sections.push({
+        key: 'endereco',
+        label: 'Endereços e Locais',
+        items: addressResults,
+      });
+    }
+
+    return sections;
+  }, [projectResults, municipalityResults, addressResults]);
+
+  const flatResults = useMemo(
+    () => groupedSections.flatMap((section) => section.items),
+    [groupedSections]
+  );
+
+  // Scroll active keyboard selection into view smoothly
+  useEffect(() => {
+    if (activeIndex >= 0) {
+      const el = itemRefs.current.get(activeIndex);
+      el?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [activeIndex]);
+
+  const handleSelectResult = useCallback(
+    (item: UnifiedSearchResult) => {
+      onFlyTo(item.lat, item.lon, item.bbox, item.zoomHint);
+      closeAndReset();
+    },
+    [onFlyTo, closeAndReset]
+  );
+
+  const handleImmediateSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (flatResults.length > 0) {
+      const target = activeIndex >= 0 && activeIndex < flatResults.length
+        ? flatResults[activeIndex]
+        : flatResults[0];
+      handleSelectResult(target);
+      return;
+    }
+
+    const trimmed = query.trim();
+    if (trimmed.length < 2) return;
+
+    // Trigger immediate remote search if Enter is pressed before debounce completes
+    cancelPendingRequests();
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+    setIsSearchingRemote(true);
+
     try {
-      const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&countrycodes=br&limit=5`);
-      const data = await res.json();
-      setResults(data);
-      setIsOpen(true);
-    } catch (err) {
-      console.error('Geocoder error:', err);
-    } finally {
-      setIsSearching(false);
+      const [muns, remote] = await Promise.all([
+        searchLocalMunicipalities(trimmed, 4),
+        searchRemoteAddresses(trimmed, controller.signal),
+      ]);
+      if (controller.signal.aborted) return;
+
+      setMunicipalityResults(muns);
+      setAddressResults(remote);
+      setIsSearchingRemote(false);
+      setHasSearchedRemote(true);
+
+      const combined = [...projectResults, ...muns, ...remote];
+      if (combined.length > 0) {
+        handleSelectResult(combined[0]);
+      }
+    } catch (err: any) {
+      if (err?.name !== 'AbortError' && !controller.signal.aborted) {
+        setIsSearchingRemote(false);
+        setHasSearchedRemote(true);
+      }
     }
   };
 
-  const handleSelect = (result: any) => {
-    const lat = parseFloat(result.lat);
-    const lon = parseFloat(result.lon);
-    
-    let bbox: [number, number, number, number] | undefined;
-    if (result.boundingbox) {
-      bbox = [
-        parseFloat(result.boundingbox[0]),
-        parseFloat(result.boundingbox[1]),
-        parseFloat(result.boundingbox[2]),
-        parseFloat(result.boundingbox[3])
-      ];
+  const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'ArrowDown') {
+      if (flatResults.length === 0) return;
+      e.preventDefault();
+      setActiveIndex((prev) => (prev + 1) % flatResults.length);
+    } else if (e.key === 'ArrowUp') {
+      if (flatResults.length === 0) return;
+      e.preventDefault();
+      setActiveIndex((prev) => (prev <= 0 ? flatResults.length - 1 : prev - 1));
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      closeAndReset();
     }
-    
-    onFlyTo(lat, lon, bbox);
-    setQuery(result.display_name);
-    setIsOpen(false);
-    setIsExpanded(false);
   };
+
+  const showDropdown =
+    isExpanded &&
+    query.trim().length >= 2 &&
+    (flatResults.length > 0 || isSearchingRemote || hasSearchedRemote);
+
+  const showEmptyState =
+    !isSearchingRemote &&
+    hasSearchedRemote &&
+    flatResults.length === 0 &&
+    query.trim().length >= 2;
+
+  let runningIndex = 0;
 
   return (
     <div ref={containerRef} className="relative">
       <button
-        onClick={() => setIsExpanded(!isExpanded)}
-        className={`flex flex-col items-center justify-center w-11 h-11 rounded-lg transition-colors ${
-          isExpanded ? 'bg-red-50 text-red-600' : 'text-slate-700 hover:text-red-600 hover:bg-slate-100'
+        type="button"
+        onClick={() => {
+          if (isExpanded) {
+            closeAndReset();
+          } else {
+            setIsExpanded(true);
+          }
+        }}
+        className={`flex flex-col items-center justify-center w-11 h-11 rounded-lg transition-colors cursor-pointer ${
+          isExpanded
+            ? 'bg-red-50 text-red-600'
+            : 'text-slate-700 hover:text-red-600 hover:bg-slate-100'
         }`}
-        title="Buscar endereço ou local"
+        title="Buscar endereço, CEP, município ou empreendimento"
+        aria-expanded={isExpanded}
+        aria-label="Buscar endereço, CEP, município ou empreendimento"
       >
         <Search className="w-4 h-4 mb-0.5" />
         <span className="text-[8px] font-bold tracking-widest leading-none">BUSCA</span>
       </button>
 
       {isExpanded && (
-        <div className="absolute top-0 left-[110%] ml-2 w-64 sm:w-80 z-[1001]">
-          <form onSubmit={handleSearch} className="relative flex items-center h-11 shadow-2xl">
+        <div
+          className="absolute top-0 left-[110%] ml-2 w-72 sm:w-96 z-[1001]"
+          role="combobox"
+          aria-expanded={showDropdown}
+          aria-haspopup="listbox"
+        >
+          <form onSubmit={handleImmediateSubmit} className="relative flex items-center h-11 shadow-xl rounded-xl">
+            <div className="absolute left-3.5 text-slate-400 pointer-events-none">
+              <Search className="w-4 h-4" />
+            </div>
+
             <input
               ref={inputRef}
               type="text"
               value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                if (e.target.value.trim() === '') {
-                  setIsOpen(false);
-                }
-              }}
-              placeholder="Buscar endereço..."
-              className="w-full h-full bg-white/95 border border-slate-300/80 rounded-xl py-2 pl-10 pr-20 text-sm text-slate-800 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-red-600/50 focus:border-red-600/50 backdrop-blur-md transition-all"
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={handleInputKeyDown}
+              placeholder="Endereço, CEP, município ou protocolo..."
+              autoComplete="off"
+              spellCheck={false}
+              className="w-full h-full bg-white/95 border border-slate-200/90 rounded-xl py-2 pl-10 pr-16 text-[13px] font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-600/25 focus:border-red-500 backdrop-blur-md transition-all"
+              aria-autocomplete="list"
+              aria-controls="map-address-search-listbox"
             />
-            <div className="absolute left-3 text-slate-500 pointer-events-none">
-              <Search className="w-4 h-4" />
-            </div>
-            
-            <div className="absolute right-1.5 flex items-center gap-1">
+
+            <div className="absolute right-2 flex items-center gap-1">
+              {isSearchingRemote && (
+                <div className="p-1 text-red-600" aria-label="Buscando endereços">
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                </div>
+              )}
               {query && (
                 <button
                   type="button"
                   onClick={() => {
+                    cancelPendingRequests();
                     setQuery('');
-                    setIsOpen(false);
-                    setResults([]);
+                    setProjectResults([]);
+                    setMunicipalityResults([]);
+                    setAddressResults([]);
+                    setIsSearchingRemote(false);
+                    setHasSearchedRemote(false);
+                    setActiveIndex(-1);
                     inputRef.current?.focus();
                   }}
-                  className="p-1.5 text-slate-500 hover:text-slate-700 transition-colors"
+                  className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
                   title="Limpar busca"
+                  aria-label="Limpar busca"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               )}
-              <button
-                type="submit"
-                disabled={isSearching || !query.trim()}
-                className="p-1.5 bg-red-700 hover:bg-red-600 disabled:bg-slate-200/50 disabled:text-slate-500 text-white rounded-lg transition-colors shadow-sm"
-                title="Buscar"
-              >
-                {isSearching ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Search className="w-3.5 h-3.5" />}
-              </button>
             </div>
           </form>
 
-          {isOpen && results.length > 0 && (
-            <div className="mt-2 w-full bg-white/95 border border-slate-300 rounded-xl shadow-2xl backdrop-blur-md overflow-hidden flex flex-col">
-              <div className="max-h-64 overflow-y-auto p-1">
-                {results.map((r, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() => handleSelect(r)}
-                    className="w-full text-left p-2.5 hover:bg-slate-100/80 rounded-lg flex gap-2.5 items-start transition-colors group"
-                  >
-                    <MapPin className="w-4 h-4 text-slate-500 mt-0.5 group-hover:text-red-600 shrink-0" />
-                    <div className="flex flex-col">
-                      <span className="text-[13px] text-slate-800 leading-tight">
-                        {r.display_name.split(',')[0]}
-                      </span>
-                      <span className="text-[10px] text-slate-500 line-clamp-1 mt-0.5">
-                        {r.display_name.split(',').slice(1).join(',')}
-                      </span>
+          {showDropdown && (
+            <div
+              id="map-address-search-listbox"
+              role="listbox"
+              className="mt-2 w-full bg-white/95 border border-slate-200/90 rounded-xl shadow-2xl backdrop-blur-md overflow-hidden flex flex-col"
+            >
+              {flatResults.length > 0 && (
+                <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
+                  {groupedSections.map((section) => (
+                    <div key={section.key} className="py-1.5">
+                      <div className="px-3.5 pt-1 pb-1.5 flex items-center justify-between">
+                        <span className="text-[11px] font-semibold text-slate-500 tracking-tight">
+                          {section.label}
+                        </span>
+                      </div>
+
+                      <div className="px-1.5 space-y-0.5">
+                        {section.items.map((item) => {
+                          const currentIndex = runningIndex++;
+                          const isActive = currentIndex === activeIndex;
+
+                          return (
+                            <button
+                              key={item.id}
+                              ref={(el) => {
+                                if (el) itemRefs.current.set(currentIndex, el);
+                                else itemRefs.current.delete(currentIndex);
+                              }}
+                              type="button"
+                              role="option"
+                              aria-selected={isActive}
+                              onMouseEnter={() => setActiveIndex(currentIndex)}
+                              onClick={() => handleSelectResult(item)}
+                              className={`w-full text-left px-2.5 py-2 rounded-lg flex items-start gap-2.5 transition-colors cursor-pointer ${
+                                isActive
+                                  ? 'bg-red-50/85 text-slate-900'
+                                  : 'hover:bg-slate-100/80 text-slate-800'
+                              }`}
+                            >
+                              <div className="mt-0.5 shrink-0">
+                                {item.category === 'empreendimento' ? (
+                                  <Building2
+                                    className={`w-4 h-4 ${
+                                      isActive ? 'text-red-600' : 'text-red-500/85'
+                                    }`}
+                                  />
+                                ) : item.category === 'municipio' ? (
+                                  <MapIcon
+                                    className={`w-4 h-4 ${
+                                      isActive ? 'text-sky-600' : 'text-sky-500/85'
+                                    }`}
+                                  />
+                                ) : (
+                                  <MapPin
+                                    className={`w-4 h-4 ${
+                                      item.isCep
+                                        ? 'text-emerald-600'
+                                        : isActive
+                                          ? 'text-red-600'
+                                          : 'text-slate-400'
+                                    }`}
+                                  />
+                                )}
+                              </div>
+
+                              <div className="min-w-0 flex-1">
+                                <div className="text-[13px] font-semibold text-slate-900 leading-snug truncate tabular-nums">
+                                  {item.title}
+                                </div>
+                                {item.subtitle && (
+                                  <div className="text-[11px] text-slate-500 leading-snug truncate mt-0.5 tabular-nums">
+                                    {item.subtitle}
+                                  </div>
+                                )}
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
-                  </button>
-                ))}
-              </div>
-              <div className="p-1.5 bg-slate-50/50 border-t border-slate-200 text-center">
-                <span className="text-[9px] text-slate-600">Resultados por OpenStreetMap</span>
-              </div>
-            </div>
-          )}
-          
-          {isOpen && results.length === 0 && !isSearching && query.trim() !== '' && (
-            <div className="mt-2 p-3 w-full bg-white/95 border border-slate-300 rounded-xl shadow-2xl backdrop-blur-md text-center">
-              <span className="text-sm text-slate-500">Nenhum resultado encontrado.</span>
+                  ))}
+                </div>
+              )}
+
+              {isSearchingRemote && flatResults.length === 0 && (
+                <div className="px-4 py-4 flex items-center gap-2.5 text-xs text-slate-500">
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-red-600 shrink-0" />
+                  <span>Buscando endereços e locais...</span>
+                </div>
+              )}
+
+              {showEmptyState && (
+                <div className="px-4 py-4 text-left">
+                  <p className="text-[13px] font-semibold text-slate-700">
+                    Nenhum resultado encontrado
+                  </p>
+                  <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">
+                    Tente informar rua e cidade (ex.: Av. Paulista, São Paulo), o número do protocolo ou um CEP (ex.: 01310-100).
+                  </p>
+                </div>
+              )}
+
+              {flatResults.length > 0 && (
+                <div className="px-3.5 py-1.5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400">
+                  <span>↑↓ navegar · Enter selecionar · Esc fechar</span>
+                  {isSearchingRemote && (
+                    <span className="text-slate-500">Atualizando endereços…</span>
+                  )}
+                </div>
+              )}
             </div>
           )}
         </div>
       )}
     </div>
   );
-}
+};

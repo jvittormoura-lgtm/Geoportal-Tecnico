@@ -287,11 +287,16 @@ const MapComponentBase: React.FC<MapComponentProps> = ({
       if (mapContainerRef.current) {
         mapContainerRef.current.innerHTML = '';
       }
+      if (addressMarkerTimeoutRef.current) {
+        clearTimeout(addressMarkerTimeoutRef.current);
+        addressMarkerTimeoutRef.current = null;
+      }
       mapInstanceRef.current = null;
       setMapInstance(null);
       canvasRendererRef.current = null;
       municipalityBoundaryGroupRef.current = null;
       municipalitySvgRendererRef.current = null;
+      addressMarkerRef.current = null;
     };
   }, []);
 
@@ -1199,11 +1204,16 @@ const MapComponentBase: React.FC<MapComponentProps> = ({
     }
   }, [measurePoints, measureMouse, isMeasuring]);
 
-  const handleAddressFlyTo = (lat: number, lon: number, bbox?: [number, number, number, number]) => {
+  const handleAddressFlyTo = useCallback((
+    lat: number,
+    lon: number,
+    bbox?: [number, number, number, number],
+    zoomHint?: number
+  ) => {
     const map = mapInstanceRef.current;
     if (!map) return;
-    
-    // Clear any previous address marker
+
+    // Clear any previous temporary search marker and timer
     if (addressMarkerTimeoutRef.current) {
       clearTimeout(addressMarkerTimeoutRef.current);
       addressMarkerTimeoutRef.current = null;
@@ -1213,35 +1223,66 @@ const MapComponentBase: React.FC<MapComponentProps> = ({
       addressMarkerRef.current = null;
     }
 
-    if (bbox) {
-      map.flyToBounds([
-        [bbox[0], bbox[2]],
-        [bbox[1], bbox[3]]
-      ], { duration: 1.5, maxZoom: 16 });
+    const hasAreaBbox =
+      Array.isArray(bbox) &&
+      bbox.length === 4 &&
+      bbox.every(isFinite) &&
+      (Math.abs(bbox[1] - bbox[0]) > 0.0001 || Math.abs(bbox[3] - bbox[2]) > 0.0001);
+
+    if (hasAreaBbox && bbox) {
+      map.flyToBounds(
+        [
+          [bbox[0], bbox[2]],
+          [bbox[1], bbox[3]]
+        ],
+        { duration: 1.4, maxZoom: 16, padding: [40, 40] }
+      );
     } else {
-      map.flyTo([lat, lon], 16, { duration: 1.5 });
+      const targetZoom = typeof zoomHint === 'number' && isFinite(zoomHint) ? Math.min(17, Math.max(14, zoomHint)) : 16;
+      map.flyTo([lat, lon], targetZoom, { duration: 1.4 });
     }
-    
-    // Add a temporary visual indicator (MUST be non-interactive to never block clicks to vector layers)
-    const marker = L.circleMarker([lat, lon], {
-      renderer: canvasRendererRef.current || undefined,
+
+    // Temporary visual indicator (strictly non-interactive on pointer-events:none pane so clicks always pass through)
+    const svgRenderer = municipalitySvgRendererRef.current || undefined;
+    const markerGroup = L.layerGroup();
+
+    L.circleMarker([lat, lon], {
+      pane: 'municipalityBoundaryPane',
+      renderer: svgRenderer,
       interactive: false,
-      radius: 9,
-      fillColor: '#f43f5e',
+      bubblingMouseEvents: false,
+      radius: 18,
+      fillColor: '#e11d48',
+      color: '#e11d48',
+      weight: 1.5,
+      opacity: 0.45,
+      fillOpacity: 0.16,
+    } as L.CircleMarkerOptions).addTo(markerGroup);
+
+    L.circleMarker([lat, lon], {
+      pane: 'municipalityBoundaryPane',
+      renderer: svgRenderer,
+      interactive: false,
+      bubblingMouseEvents: false,
+      radius: 8,
+      fillColor: '#e11d48',
       color: '#ffffff',
       weight: 3,
-      fillOpacity: 0.95
-    }).addTo(map);
+      opacity: 1,
+      fillOpacity: 0.95,
+    } as L.CircleMarkerOptions).addTo(markerGroup);
 
-    addressMarkerRef.current = marker;
-    
+    markerGroup.addTo(map);
+    addressMarkerRef.current = markerGroup;
+
     addressMarkerTimeoutRef.current = setTimeout(() => {
       if (mapInstanceRef.current && addressMarkerRef.current && mapInstanceRef.current.hasLayer(addressMarkerRef.current)) {
         mapInstanceRef.current.removeLayer(addressMarkerRef.current);
         addressMarkerRef.current = null;
       }
+      addressMarkerTimeoutRef.current = null;
     }, 6000);
-  };
+  }, []);
 
   const handleLocateCoordinate = useCallback((result: CoordinateParseResult) => {
     const map = mapInstanceRef.current;
@@ -1395,6 +1436,7 @@ const MapComponentBase: React.FC<MapComponentProps> = ({
       <div id="map-container" ref={mapContainerRef} className="w-full h-full z-0" />
 
       <MapToolbar 
+        layers={layers}
         onFlyTo={handleAddressFlyTo}
         onLocateCoordinate={handleLocateCoordinate}
         getMapCenter={handleGetMapCenter}

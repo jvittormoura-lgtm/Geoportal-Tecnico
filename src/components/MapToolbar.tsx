@@ -3,11 +3,17 @@ import { Compass, MapPin, Ruler } from 'lucide-react';
 import { AddressSearch } from './AddressSearch';
 import { CoordinateSearch } from './CoordinateSearch';
 import { BasemapDropdown } from './BasemapDropdown';
-import { BasemapOption } from '../types/gis';
+import { BasemapOption, GisLayer } from '../types/gis';
 import { CoordinateParseResult } from '../utils/coordinateParser';
 
 interface MapToolbarProps {
-  onFlyTo: (lat: number, lon: number, bbox?: [number, number, number, number]) => void;
+  layers: GisLayer[];
+  onFlyTo: (
+    lat: number,
+    lon: number,
+    bbox?: [number, number, number, number],
+    zoomHint?: number
+  ) => void;
   onLocateCoordinate: (result: CoordinateParseResult) => void;
   getMapCenter?: () => { lat: number; lng: number } | null;
   activeBasemap: BasemapOption;
@@ -19,6 +25,7 @@ interface MapToolbarProps {
 }
 
 export const MapToolbar: React.FC<MapToolbarProps> = ({
+  layers,
   onFlyTo,
   onLocateCoordinate,
   getMapCenter,
@@ -31,7 +38,7 @@ export const MapToolbar: React.FC<MapToolbarProps> = ({
 }) => {
   return (
     <div className="absolute top-3 left-3 z-[1000] flex flex-col items-center gap-1.5 p-1.5 bg-white/90 border border-slate-300/80 rounded-xl shadow-xl backdrop-blur-xs">
-      <AddressSearch onFlyTo={onFlyTo} />
+      <AddressSearch layers={layers} onFlyTo={onFlyTo} />
       <CoordinateSearch onLocateCoordinate={onLocateCoordinate} getMapCenter={getMapCenter} />
       <BasemapDropdown currentBasemap={activeBasemap} onSelectBasemap={onSelectBasemap} />
       
