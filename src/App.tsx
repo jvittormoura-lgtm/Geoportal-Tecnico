@@ -1352,6 +1352,12 @@ export default function App() {
     setIsProjectDetailOpen(true);
   };
 
+  // Dedicated handler for opening detail modal directly from map popup without shifting camera/zoom
+  const handleOpenMapProjectDetail = useCallback((feature: GeoJSON.Feature) => {
+    setDetailFeature(feature);
+    setIsProjectDetailOpen(true);
+  }, []);
+
   const handleDrawingCreated = (drawnFeature: GeoJSON.Feature) => {
     const activeLayer = layers.find(l => l.id === activeLayerId);
     if (activeLayer) {
@@ -1836,7 +1842,7 @@ export default function App() {
             onFeatureClick={handleMapFeatureClick}
             onOpenFeatureInspector={handleOpenFeatureInspector}
             onDrawingCreated={handleDrawingCreatedCallback}
-            onOpenDetailModal={handleOpenProjectDetail}
+            onOpenDetailModal={handleOpenMapProjectDetail}
             onOpenFieldManager={handleOpenFieldManagerCallback}
             onOpenAttributeTable={handleOpenAttributeTableCallback}
           />
