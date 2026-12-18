@@ -27,6 +27,7 @@ interface MapComponentProps {
   activeBasemap: BasemapOption;
   onSelectBasemap: (basemap: BasemapOption) => void;
   selectedFeature: GeoJSON.Feature | null;
+  municipalityBoundaryFeature?: GeoJSON.Feature | null;
   fitBoundsTrigger?: number;
   isSidebarOpen?: boolean;
   onToggleSidebar?: () => void;
@@ -146,6 +147,7 @@ const MapComponentBase: React.FC<MapComponentProps> = ({
   activeBasemap,
   onSelectBasemap,
   selectedFeature,
+  municipalityBoundaryFeature,
   fitBoundsTrigger,
   isSidebarOpen,
   onFeatureClick,
@@ -165,6 +167,8 @@ const MapComponentBase: React.FC<MapComponentProps> = ({
   const prevLayerOrderRef = useRef<string>('');
   const canvasRendererRef = useRef<L.Canvas | null>(null);
   const highlightLayerRef = useRef<L.GeoJSON | null>(null);
+  const municipalityBoundaryGroupRef = useRef<L.LayerGroup | null>(null);
+  const municipalitySvgRendererRef = useRef<L.SVG | null>(null);
   const addressMarkerRef = useRef<L.Layer | null>(null);
   const addressMarkerTimeoutRef = useRef<any>(null);
   const geodeticLayerGroupRef = useRef<L.LayerGroup | null>(null);
@@ -231,6 +235,12 @@ const MapComponentBase: React.FC<MapComponentProps> = ({
     });
     (map as any)._renderer = sharedCanvas;
 
+    // Dedicated non-interactive SVG pane for crisp ephemeral municipal filter perimeter
+    const boundaryPane = map.createPane('municipalityBoundaryPane');
+    boundaryPane.style.zIndex = '415';
+    boundaryPane.style.pointerEvents = 'none';
+    municipalitySvgRendererRef.current = L.svg({ pane: 'municipalityBoundaryPane', padding: 0.5 });
+
     map.attributionControl.setPrefix('<b style="color: #3b82f6;">GRAPROHAB</b> | <a href="https://leafletjs.com" target="_blank">Leaflet</a>');
 
     // Custom zoom control in bottom-right
@@ -280,6 +290,8 @@ const MapComponentBase: React.FC<MapComponentProps> = ({
       mapInstanceRef.current = null;
       setMapInstance(null);
       canvasRendererRef.current = null;
+      municipalityBoundaryGroupRef.current = null;
+      municipalitySvgRendererRef.current = null;
     };
   }, []);
 
@@ -861,6 +873,75 @@ const MapComponentBase: React.FC<MapComponentProps> = ({
       }
     }
   }, [selectedFeature]);
+
+  // Ephemeral, non-interactive municipal perimeter overlay tied to the municipality filter
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map) return;
+
+    if (municipalityBoundaryGroupRef.current) {
+      if (map.hasLayer(municipalityBoundaryGroupRef.current)) {
+        map.removeLayer(municipalityBoundaryGroupRef.current);
+      }
+      municipalityBoundaryGroupRef.current = null;
+    }
+
+    if (!municipalityBoundaryFeature || !municipalityBoundaryFeature.geometry) {
+      return;
+    }
+
+    try {
+      const svgRenderer = municipalitySvgRendererRef.current || undefined;
+      const group = L.layerGroup();
+
+      // Subtle white halo underneath for crisp readability over dark/satellite imagery
+      const haloOptions: L.GeoJSONOptions & L.PathOptions = {
+        pane: 'municipalityBoundaryPane',
+        renderer: svgRenderer,
+        interactive: false,
+        bubblingMouseEvents: false,
+        style: {
+          fill: false,
+          fillOpacity: 0,
+          color: '#ffffff',
+          weight: 4.5,
+          opacity: 0.75,
+          lineCap: 'round',
+          lineJoin: 'round',
+        },
+      };
+      L.geoJSON(municipalityBoundaryFeature, haloOptions).addTo(group);
+
+      // Dark high-contrast dashed hollow perimeter on top
+      const dashedOptions: L.GeoJSONOptions & L.PathOptions = {
+        pane: 'municipalityBoundaryPane',
+        renderer: svgRenderer,
+        interactive: false,
+        bubblingMouseEvents: false,
+        style: {
+          fill: false,
+          fillOpacity: 0,
+          color: '#1e293b',
+          weight: 2.5,
+          opacity: 0.95,
+          dashArray: '8, 6',
+          lineCap: 'round',
+          lineJoin: 'round',
+        },
+      };
+      const dashedPerimeter = L.geoJSON(municipalityBoundaryFeature, dashedOptions).addTo(group);
+
+      group.addTo(map);
+      municipalityBoundaryGroupRef.current = group;
+
+      const bounds = dashedPerimeter.getBounds();
+      if (bounds.isValid()) {
+        map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15, animate: true });
+      }
+    } catch (err) {
+      console.warn('Erro ao renderizar perímetro municipal:', err);
+    }
+  }, [municipalityBoundaryFeature, mapInstance]);
 
   const handleLocateMe = () => {
     if (!navigator.geolocation || !mapInstanceRef.current) return;
