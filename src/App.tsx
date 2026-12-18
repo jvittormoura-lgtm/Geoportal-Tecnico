@@ -37,6 +37,7 @@ import {
   fetchPublicJson,
   syncLayersToPublicServer
 } from './utils/assetUrl';
+import { findMunicipalityBoundary } from './utils/municipalityBoundary';
 import { PanelRight, PanelRightClose, CheckCircle2, AlertCircle } from 'lucide-react';
 
 const DEFAULT_LAYER_COLORS = [
@@ -161,6 +162,7 @@ export default function App() {
   const [consumerAnoRange, setConsumerAnoRange] = useState<[number, number] | null>(null);
   const [consumerSituacao, setConsumerSituacao] = useState('');
   const [consumerTipoEmpreendimento, setConsumerTipoEmpreendimento] = useState('');
+  const [municipalityBoundaryFeature, setMunicipalityBoundaryFeature] = useState<GeoJSON.Feature | null>(null);
   const [fitBoundsTrigger, setFitBoundsTrigger] = useState(0);
 
   // UI layout
@@ -1182,6 +1184,31 @@ export default function App() {
     showToast('Estilo e legenda atualizados!');
   };
 
+  // Resolve official municipal boundary perimeter lazily whenever municipality filter changes
+  useEffect(() => {
+    const trimmed = consumerMunicipio.trim();
+    if (!trimmed) {
+      setMunicipalityBoundaryFeature(null);
+      return;
+    }
+
+    let cancelled = false;
+    findMunicipalityBoundary(trimmed).then((feature) => {
+      if (cancelled) return;
+      if (feature) {
+        setMunicipalityBoundaryFeature(feature);
+      } else {
+        setMunicipalityBoundaryFeature(null);
+        // Fallback: if municipality is outside the SP official mesh, still zoom to matched features
+        setFitBoundsTrigger(prevVal => prevVal + 1);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [consumerMunicipio]);
+
   // Synchronize cumulative multi-filters with active layers
   const handleMultiFilterChange = (
     municipio: string, 
@@ -1192,6 +1219,9 @@ export default function App() {
     situacao: string = '',
     tipoEmpreendimento: string = ''
   ) => {
+    const municipioChanged = municipio.trim() !== consumerMunicipio.trim();
+    const willFrameByMunicipality = municipioChanged && Boolean(municipio.trim());
+
     setConsumerMunicipio(municipio);
     setConsumerEmpreendedor(empreendedor);
     setConsumerProtocolo(protocolo);
@@ -1274,11 +1304,13 @@ export default function App() {
         };
       });
 
-      if (hasSearch && totalMatchedFeatures > 0) {
-        setTimeout(() => setFitBoundsTrigger(prevVal => prevVal + 1), 60);
-      } else if (!hasSearch) {
-        setSelectedFeature(null);
-        setTimeout(() => setFitBoundsTrigger(prevVal => prevVal + 1), 60);
+      if (!willFrameByMunicipality) {
+        if (hasSearch && totalMatchedFeatures > 0) {
+          setTimeout(() => setFitBoundsTrigger(prevVal => prevVal + 1), 60);
+        } else if (!hasSearch) {
+          setSelectedFeature(null);
+          setTimeout(() => setFitBoundsTrigger(prevVal => prevVal + 1), 60);
+        }
       }
 
       return newLayers;
@@ -1797,6 +1829,7 @@ export default function App() {
             activeBasemap={activeBasemap}
             onSelectBasemap={setActiveBasemap}
             selectedFeature={selectedFeature}
+            municipalityBoundaryFeature={municipalityBoundaryFeature}
             fitBoundsTrigger={fitBoundsTrigger}
             isSidebarOpen={isSidebarOpen}
             onToggleSidebar={handleToggleSidebar}
