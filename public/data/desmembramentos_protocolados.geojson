@@ -1,6 +1,6 @@
 {
   "type": "FeatureCollection",
-  "name": "desm prot int",
+  "name": "Desm",
   "crs": {
     "type": "name",
     "properties": {
@@ -11,15 +11,15 @@
     {
       "type": "Feature",
       "properties": {
-        "ANO ENTRADA": 2019,
+        "ANO ENTRADA": null,
         "ÁREA TOTAL DA GLEBA/M²": null,
-        "DATA DE ENTRADA": "2019/10/01",
+        "DATA DE ENTRADA": 2019,
         "DATA DO CERTIFICADO": null,
         "LOCALIZAÇÃO/ENDEREÇO": null,
-        "MUNICIPIO": "MOGI DAS CRUZES",
+        "MUNICIPIO": 3530607,
         "Nº DE UNIDADES HABITACIONAIS": 2,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": "\"AREA MARYLAND\"",
+        "NOME DO EMPREENDIMENTO": null,
         "PROPRIETARIO": "MRV ENGENHARIA E PARTICIPAÇÕES",
         "PROTOCOLO": "PROTOCOLO",
         "SITUAÇÃO": "CANCELADO"
@@ -61,15 +61,15 @@
     {
       "type": "Feature",
       "properties": {
-        "ANO ENTRADA": 2019,
+        "ANO ENTRADA": null,
         "ÁREA TOTAL DA GLEBA/M²": null,
-        "DATA DE ENTRADA": "2019/10/01",
+        "DATA DE ENTRADA": 2019,
         "DATA DO CERTIFICADO": null,
         "LOCALIZAÇÃO/ENDEREÇO": null,
-        "MUNICIPIO": "MOGI DAS CRUZES",
+        "MUNICIPIO": 3530607,
         "Nº DE UNIDADES HABITACIONAIS": 5,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": "\"AREA MAKTUB\"",
+        "NOME DO EMPREENDIMENTO": null,
         "PROPRIETARIO": "MRV ENGENHARIA E PARTICIPAÇÕES",
         "PROTOCOLO": "PROTOCOLO",
         "SITUAÇÃO": "CANCELADO"
@@ -120,14 +120,14 @@
       "type": "Feature",
       "properties": {
         "ANO ENTRADA": 2020,
-        "ÁREA TOTAL DA GLEBA/M²": 18910,
-        "DATA DE ENTRADA": "2020/10/16",
+        "ÁREA TOTAL DA GLEBA/M²": "18910",
+        "DATA DE ENTRADA": 2020,
         "DATA DO CERTIFICADO": "2020-12-15",
         "LOCALIZAÇÃO/ENDEREÇO": "AV. ADHEMAR PEREIRA DE BARROS Nº 5061, AV.SANTA CRUZ, RUA ALBINO MARQUES E RUA SANTO ESTEFANI – CHÁCARA SANTA RITA",
-        "MUNICIPIO": "FRANCA",
+        "MUNICIPIO": 3516200,
         "Nº DE UNIDADES HABITACIONAIS": 24,
-        "Nº DO CERTIFICADO": "404",
-        "NOME DO EMPREENDIMENTO": "SEM DENOMINAÇÃO",
+        "Nº DO CERTIFICADO": "2020-12-15",
+        "NOME DO EMPREENDIMENTO": "AV. ADHEMAR PEREIRA DE BARROS Nº 5061, AV.SANTA CRUZ, RUA ALBINO MARQUES E RUA SANTO ESTEFANI – CHÁCARA SANTA RITA",
         "PROPRIETARIO": "NADIA RODRIGUES ALVES MARCONDES LUZ LIMA",
         "PROTOCOLO": "PROTOCOLO",
         "SITUAÇÃO": "CERTIFICADO"
@@ -257,15 +257,15 @@
     {
       "type": "Feature",
       "properties": {
-        "ANO ENTRADA": 2021,
-        "ÁREA TOTAL DA GLEBA/M²": 121352.85,
-        "DATA DE ENTRADA": "2021/11/05",
+        "ANO ENTRADA": 2022,
+        "ÁREA TOTAL DA GLEBA/M²": "121352.85",
+        "DATA DE ENTRADA": 2021,
         "DATA DO CERTIFICADO": "2022-11-08",
         "LOCALIZAÇÃO/ENDEREÇO": "AVENIDA PAU-BRASIL – BAIRRO PAU D’ALHO, OU SANTO ANTONIO OU SANTO ANTONIO VELHO, OU AINDA CAMPO DE BOITUVA",
-        "MUNICIPIO": "BOITUVA",
+        "MUNICIPIO": 3507001,
         "Nº DE UNIDADES HABITACIONAIS": 23,
-        "Nº DO CERTIFICADO": "375",
-        "NOME DO EMPREENDIMENTO": "SEM DENOMINAÇÃO",
+        "Nº DO CERTIFICADO": "2022-11-08",
+        "NOME DO EMPREENDIMENTO": "AVENIDA PAU-BRASIL – BAIRRO PAU D’ALHO, OU SANTO ANTONIO OU SANTO ANTONIO VELHO, OU AINDA CAMPO DE BOITUVA",
         "PROPRIETARIO": "TÁTIL INCORPORAÇÃO E CONSTRUÇÃO LTDA",
         "PROTOCOLO": "PROTOCOLO",
         "SITUAÇÃO": "CERTIFICADO"
@@ -623,12 +623,12 @@
     {
       "type": "Feature",
       "properties": {
-        "ANO ENTRADA": 2007,
+        "ANO ENTRADA": null,
         "ÁREA TOTAL DA GLEBA/M²": null,
-        "DATA DE ENTRADA": "2007/05/02",
+        "DATA DE ENTRADA": 2007,
         "DATA DO CERTIFICADO": null,
         "LOCALIZAÇÃO/ENDEREÇO": null,
-        "MUNICIPIO": "MOGI DAS CRUZES",
+        "MUNICIPIO": 3530607,
         "Nº DE UNIDADES HABITACIONAIS": 132,
         "Nº DO CERTIFICADO": null,
         "NOME DO EMPREENDIMENTO": null,
@@ -957,15 +957,15 @@
     {
       "type": "Feature",
       "properties": {
-        "ANO ENTRADA": 2013,
+        "ANO ENTRADA": null,
         "ÁREA TOTAL DA GLEBA/M²": null,
-        "DATA DE ENTRADA": "2013/01/23",
+        "DATA DE ENTRADA": 2013,
         "DATA DO CERTIFICADO": null,
         "LOCALIZAÇÃO/ENDEREÇO": null,
-        "MUNICIPIO": "SANTA ISABEL",
+        "MUNICIPIO": 3546801,
         "Nº DE UNIDADES HABITACIONAIS": 26,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": "CHÁCARA PARAÍSO",
+        "NOME DO EMPREENDIMENTO": null,
         "PROPRIETARIO": "LÉA CORRÊA PINTO E NORBERT GRUBERGER",
         "PROTOCOLO": "PROTOCOLO",
         "SITUAÇÃO": "CANCELADO"
@@ -1071,15 +1071,15 @@
     {
       "type": "Feature",
       "properties": {
-        "ANO ENTRADA": 2010,
-        "ÁREA TOTAL DA GLEBA/M²": 72634.8,
-        "DATA DE ENTRADA": "2010/08/27",
+        "ANO ENTRADA": 2011,
+        "ÁREA TOTAL DA GLEBA/M²": "72634.8",
+        "DATA DE ENTRADA": 2010,
         "DATA DO CERTIFICADO": "2011-04-19",
         "LOCALIZAÇÃO/ENDEREÇO": "ESTRADA DO CAMPO LIMPO – JARDIM LEBANI",
-        "MUNICIPIO": "ITAQUAQUECETUBA",
+        "MUNICIPIO": 3523107,
         "Nº DE UNIDADES HABITACIONAIS": 3,
-        "Nº DO CERTIFICADO": "153",
-        "NOME DO EMPREENDIMENTO": "RESIDENCIAL JARDIM LEBANI",
+        "Nº DO CERTIFICADO": "2011-04-19",
+        "NOME DO EMPREENDIMENTO": "ESTRADA DO CAMPO LIMPO – JARDIM LEBANI",
         "PROPRIETARIO": "MICHELE LEBANI",
         "PROTOCOLO": "PROTOCOLO",
         "SITUAÇÃO": "CERTIFICADO"
@@ -1185,15 +1185,15 @@
     {
       "type": "Feature",
       "properties": {
-        "ANO ENTRADA": 2021,
-        "ÁREA TOTAL DA GLEBA/M²": 121352.85,
-        "DATA DE ENTRADA": "2021/11/05",
+        "ANO ENTRADA": 2022,
+        "ÁREA TOTAL DA GLEBA/M²": "121352.85",
+        "DATA DE ENTRADA": 2021,
         "DATA DO CERTIFICADO": "2022-11-08",
         "LOCALIZAÇÃO/ENDEREÇO": "AVENIDA PAU-BRASIL – BAIRRO PAU D’ALHO, OU SANTO ANTONIO OU SANTO ANTONIO VELHO, OU AINDA CAMPO DE BOITUVA",
-        "MUNICIPIO": "BOITUVA",
+        "MUNICIPIO": 3507001,
         "Nº DE UNIDADES HABITACIONAIS": 23,
-        "Nº DO CERTIFICADO": "375",
-        "NOME DO EMPREENDIMENTO": "SEM DENOMINAÇÃO",
+        "Nº DO CERTIFICADO": "2022-11-08",
+        "NOME DO EMPREENDIMENTO": "AVENIDA PAU-BRASIL – BAIRRO PAU D’ALHO, OU SANTO ANTONIO OU SANTO ANTONIO VELHO, OU AINDA CAMPO DE BOITUVA",
         "PROPRIETARIO": "TÁTIL INCORPORAÇÃO E CONSTRUÇÃO LTDA",
         "PROTOCOLO": "PROTOCOLO",
         "SITUAÇÃO": "CERTIFICADO"
@@ -1551,15 +1551,15 @@
     {
       "type": "Feature",
       "properties": {
-        "ANO ENTRADA": 2022,
+        "ANO ENTRADA": null,
         "ÁREA TOTAL DA GLEBA/M²": null,
-        "DATA DE ENTRADA": "2022/04/28",
+        "DATA DE ENTRADA": 2022,
         "DATA DO CERTIFICADO": null,
         "LOCALIZAÇÃO/ENDEREÇO": "RUA LIBORIO PEREIRA LEITE - S/N - SAO ROQUE - SP",
-        "MUNICIPIO": "SAO ROQUE",
+        "MUNICIPIO": 3550605,
         "Nº DE UNIDADES HABITACIONAIS": 16,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": "\"BELVEDERE SAO ROQUE\"",
+        "NOME DO EMPREENDIMENTO": "RUA LIBORIO PEREIRA LEITE - S/N - SAO ROQUE - SP",
         "PROPRIETARIO": "JOSE EDUARDO PINA DE CARVALHO",
         "PROTOCOLO": "PROTOCOLO",
         "SITUAÇÃO": "CANCELADO"
@@ -1734,14 +1734,14 @@
       "type": "Feature",
       "properties": {
         "ANO ENTRADA": 2022,
-        "ÁREA TOTAL DA GLEBA/M²": 5874.93,
-        "DATA DE ENTRADA": "2022/05/12",
+        "ÁREA TOTAL DA GLEBA/M²": "5874.93",
+        "DATA DE ENTRADA": 2022,
         "DATA DO CERTIFICADO": "2022-10-25",
         "LOCALIZAÇÃO/ENDEREÇO": "RUA ADRIANO PEREZ, ESQUINA COM A RUA BENEDITO HONORATO SANTANA – BAIRRO TORNINOS",
-        "MUNICIPIO": "CESARIO LANGE",
+        "MUNICIPIO": 3511607,
         "Nº DE UNIDADES HABITACIONAIS": 20,
-        "Nº DO CERTIFICADO": "367",
-        "NOME DO EMPREENDIMENTO": "RESIDENCIAL JARDIM PILON III",
+        "Nº DO CERTIFICADO": "2022-10-25",
+        "NOME DO EMPREENDIMENTO": "RUA ADRIANO PEREZ, ESQUINA COM A RUA BENEDITO HONORATO SANTANA – BAIRRO TORNINOS",
         "PROPRIETARIO": "JUPIRA – MINERAÇÃO E AGRO-PECUÁRIA S.A.",
         "PROTOCOLO": "PROTOCOLO",
         "SITUAÇÃO": "CERTIFICADO"
@@ -2219,15 +2219,15 @@
     {
       "type": "Feature",
       "properties": {
-        "ANO ENTRADA": 2024,
+        "ANO ENTRADA": null,
         "ÁREA TOTAL DA GLEBA/M²": null,
-        "DATA DE ENTRADA": "2024/10/23",
+        "DATA DE ENTRADA": 2024,
         "DATA DO CERTIFICADO": null,
         "LOCALIZAÇÃO/ENDEREÇO": "Rua CLAUDIO BELINI BARONI - DAS POSSES - SERRA NEGRA - SP",
-        "MUNICIPIO": "SERRA NEGRA",
+        "MUNICIPIO": 3551603,
         "Nº DE UNIDADES HABITACIONAIS": 17,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": "TERRA ALTA",
+        "NOME DO EMPREENDIMENTO": "Rua CLAUDIO BELINI BARONI - DAS POSSES - SERRA NEGRA - SP",
         "PROPRIETARIO": "PROJETARE EMPREENDIMENTOS IMOBILIÁRIOS LTDA",
         "PROTOCOLO": "PROTOCOLO",
         "SITUAÇÃO": null
@@ -2317,15 +2317,15 @@
     {
       "type": "Feature",
       "properties": {
-        "ANO ENTRADA": 2025,
-        "ÁREA TOTAL DA GLEBA/M²": 53027.96,
-        "DATA DE ENTRADA": "2025/02/12",
+        "ANO ENTRADA": 2026,
+        "ÁREA TOTAL DA GLEBA/M²": "53027.96",
+        "DATA DE ENTRADA": 2025,
         "DATA DO CERTIFICADO": "2026-05-12",
         "LOCALIZAÇÃO/ENDEREÇO": "RODOVIA GOVERNADOR MÁRIO COVAS - RODOVIA RIO-SANTOS (BR-101) – QUINHÃO 7-B - BAIRRO ITAGUÁ",
-        "MUNICIPIO": "UBATUBA",
+        "MUNICIPIO": 3555406,
         "Nº DE UNIDADES HABITACIONAIS": 6,
-        "Nº DO CERTIFICADO": "128",
-        "NOME DO EMPREENDIMENTO": "MARIGNY",
+        "Nº DO CERTIFICADO": "2026-05-12",
+        "NOME DO EMPREENDIMENTO": "RODOVIA GOVERNADOR MÁRIO COVAS - RODOVIA RIO-SANTOS (BR-101) – QUINHÃO 7-B - BAIRRO ITAGUÁ",
         "PROPRIETARIO": "CONSTRUTORA E INCORPORADORA COMODORO LTDA.",
         "PROTOCOLO": "PROTOCOLO",
         "SITUAÇÃO": "CERTIFICADO"
@@ -2363,15 +2363,15 @@
     {
       "type": "Feature",
       "properties": {
-        "ANO ENTRADA": 2025,
+        "ANO ENTRADA": null,
         "ÁREA TOTAL DA GLEBA/M²": null,
-        "DATA DE ENTRADA": "2025/08/07",
+        "DATA DE ENTRADA": 2025,
         "DATA DO CERTIFICADO": null,
         "LOCALIZAÇÃO/ENDEREÇO": "Rodovia Carlos Mauro - SP 191 - CHARQUEADA - SP",
-        "MUNICIPIO": "CHARQUEADA",
+        "MUNICIPIO": 3511706,
         "Nº DE UNIDADES HABITACIONAIS": 13,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": "Sem Denominação",
+        "NOME DO EMPREENDIMENTO": "Rodovia Carlos Mauro - SP 191 - CHARQUEADA - SP",
         "PROPRIETARIO": "Jorge Benedito Verde Favarin",
         "PROTOCOLO": "PROTOCOLO",
         "SITUAÇÃO": null
@@ -2445,15 +2445,15 @@
     {
       "type": "Feature",
       "properties": {
-        "ANO ENTRADA": 2025,
-        "ÁREA TOTAL DA GLEBA/M²": 7056,
-        "DATA DE ENTRADA": "2025/08/15",
+        "ANO ENTRADA": 2026,
+        "ÁREA TOTAL DA GLEBA/M²": "7056",
+        "DATA DE ENTRADA": 2025,
         "DATA DO CERTIFICADO": "2026-06-30",
         "LOCALIZAÇÃO/ENDEREÇO": "RUA TEÓFILO FRANCISCO MACHADO, LOTE 02 – CENTRO",
-        "MUNICIPIO": "PRACINHA",
+        "MUNICIPIO": 3540853,
         "Nº DE UNIDADES HABITACIONAIS": 27,
-        "Nº DO CERTIFICADO": "172",
-        "NOME DO EMPREENDIMENTO": "FUTURO LAR",
+        "Nº DO CERTIFICADO": "2026-06-30",
+        "NOME DO EMPREENDIMENTO": "RUA TEÓFILO FRANCISCO MACHADO, LOTE 02 – CENTRO",
         "PROPRIETARIO": "ORGANIZAÇÃO NÃO GOVERNAMENTAL – ONG FUTURO",
         "PROTOCOLO": "PROTOCOLO",
         "SITUAÇÃO": "CERTIFICADO"
@@ -2491,15 +2491,15 @@
     {
       "type": "Feature",
       "properties": {
-        "ANO ENTRADA": 2025,
+        "ANO ENTRADA": null,
         "ÁREA TOTAL DA GLEBA/M²": null,
-        "DATA DE ENTRADA": "2025/08/15",
+        "DATA DE ENTRADA": 2025,
         "DATA DO CERTIFICADO": null,
         "LOCALIZAÇÃO/ENDEREÇO": "ESTRADA Acrishio Ceschi - UBATUBA - SP",
-        "MUNICIPIO": "UBATUBA",
+        "MUNICIPIO": 3555406,
         "Nº DE UNIDADES HABITACIONAIS": 14,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": " Parque Residencial Jatobá.",
+        "NOME DO EMPREENDIMENTO": "ESTRADA Acrishio Ceschi - UBATUBA - SP",
         "PROPRIETARIO": " JATOBA INCORPORACAO SPE LTDA.",
         "PROTOCOLO": "PROTOCOLO",
         "SITUAÇÃO": null
@@ -2537,15 +2537,15 @@
     {
       "type": "Feature",
       "properties": {
-        "ANO ENTRADA": 2024,
+        "ANO ENTRADA": null,
         "ÁREA TOTAL DA GLEBA/M²": null,
-        "DATA DE ENTRADA": "2024/06/07",
+        "DATA DE ENTRADA": 2024,
         "DATA DO CERTIFICADO": null,
         "LOCALIZAÇÃO/ENDEREÇO": "AV AULO GUILGUER REIMBERG - SAO PAULO - SP",
-        "MUNICIPIO": "SAO PAULO",
+        "MUNICIPIO": 3550308,
         "Nº DE UNIDADES HABITACIONAIS": 4,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": "Grajaú GR1",
+        "NOME DO EMPREENDIMENTO": "AV AULO GUILGUER REIMBERG - SAO PAULO - SP",
         "PROPRIETARIO": "GR1 EMPREENDIMENTO IMOBILIARIO SPE LTDA",
         "PROTOCOLO": "PROTOCOLO",
         "SITUAÇÃO": null
@@ -2619,15 +2619,15 @@
     {
       "type": "Feature",
       "properties": {
-        "ANO ENTRADA": 2024,
+        "ANO ENTRADA": null,
         "ÁREA TOTAL DA GLEBA/M²": null,
-        "DATA DE ENTRADA": "2024/06/12",
+        "DATA DE ENTRADA": 2024,
         "DATA DO CERTIFICADO": null,
         "LOCALIZAÇÃO/ENDEREÇO": "RUA  Angelo Marchi, - s/n° - SERRA NEGRA - SP",
-        "MUNICIPIO": "SERRA NEGRA",
+        "MUNICIPIO": 3551603,
         "Nº DE UNIDADES HABITACIONAIS": 51,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": "VALE VERDE",
+        "NOME DO EMPREENDIMENTO": "RUA  Angelo Marchi, - s/n° - SERRA NEGRA - SP",
         "PROPRIETARIO": "PEDRO LUIZ PERONDINI",
         "PROTOCOLO": "PROTOCOLO",
         "SITUAÇÃO": "CANCELADO"
@@ -2749,15 +2749,15 @@
     {
       "type": "Feature",
       "properties": {
-        "ANO ENTRADA": 2024,
+        "ANO ENTRADA": null,
         "ÁREA TOTAL DA GLEBA/M²": null,
-        "DATA DE ENTRADA": "2024/10/15",
+        "DATA DE ENTRADA": 2024,
         "DATA DO CERTIFICADO": null,
         "LOCALIZAÇÃO/ENDEREÇO": "RUA José Manoel de Almeida - VARGEM GRANDE PAULISTA - SP",
-        "MUNICIPIO": "VARGEM GRANDE PAULISTA",
+        "MUNICIPIO": 3556453,
         "Nº DE UNIDADES HABITACIONAIS": 1,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": "VILLA RICA II",
+        "NOME DO EMPREENDIMENTO": "RUA José Manoel de Almeida - VARGEM GRANDE PAULISTA - SP",
         "PROPRIETARIO": "CARLOS TADÃO TAKADATI",
         "PROTOCOLO": "PROTOCOLO",
         "SITUAÇÃO": "CANCELADO"
@@ -2827,15 +2827,15 @@
     {
       "type": "Feature",
       "properties": {
-        "ANO ENTRADA": 2025,
+        "ANO ENTRADA": null,
         "ÁREA TOTAL DA GLEBA/M²": null,
-        "DATA DE ENTRADA": "2025/09/19",
+        "DATA DE ENTRADA": 2025,
         "DATA DO CERTIFICADO": null,
         "LOCALIZAÇÃO/ENDEREÇO": "Avenida HENRY NESTLE - PARQUE DOS LAGOS - RIBEIRAO PRETO - SP",
-        "MUNICIPIO": "RIBEIRAO PRETO",
+        "MUNICIPIO": 3543402,
         "Nº DE UNIDADES HABITACIONAIS": 1,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": "RESIDENCIAL LIFE TROPICAL",
+        "NOME DO EMPREENDIMENTO": "Avenida HENRY NESTLE - PARQUE DOS LAGOS - RIBEIRAO PRETO - SP",
         "PROPRIETARIO": "REALIZA EMPREENDIMENTO RIBEIRÃO PRETO II SPE LTDA",
         "PROTOCOLO": "PROTOCOLO",
         "SITUAÇÃO": null
@@ -2905,15 +2905,15 @@
     {
       "type": "Feature",
       "properties": {
-        "ANO ENTRADA": 2025,
+        "ANO ENTRADA": null,
         "ÁREA TOTAL DA GLEBA/M²": null,
-        "DATA DE ENTRADA": "2025/10/29",
+        "DATA DE ENTRADA": 2025,
         "DATA DO CERTIFICADO": null,
         "LOCALIZAÇÃO/ENDEREÇO": "Rua Yolanda Locatelli da Cunha - s/nº - Bela Vista - PANORAMA - SP",
-        "MUNICIPIO": "PANORAMA",
+        "MUNICIPIO": 3535408,
         "Nº DE UNIDADES HABITACIONAIS": 22,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": "FAZENDA BELA VISTA GLEBA A-5",
+        "NOME DO EMPREENDIMENTO": "Rua Yolanda Locatelli da Cunha - s/nº - Bela Vista - PANORAMA - SP",
         "PROPRIETARIO": "DYONISIO EMPREENDIMENTOS IMOBILIARIOS LTDA",
         "PROTOCOLO": "PROTOCOLO",
         "SITUAÇÃO": null
@@ -3187,15 +3187,15 @@
     {
       "type": "Feature",
       "properties": {
-        "ANO ENTRADA": 2025,
+        "ANO ENTRADA": null,
         "ÁREA TOTAL DA GLEBA/M²": null,
-        "DATA DE ENTRADA": "2025/11/17",
+        "DATA DE ENTRADA": 2025,
         "DATA DO CERTIFICADO": null,
         "LOCALIZAÇÃO/ENDEREÇO": "Rua do Plebiscito esquina  com a Rua OIindo João Moretto - ITAJU - SP",
-        "MUNICIPIO": "ITAJU",
+        "MUNICIPIO": 3522000,
         "Nº DE UNIDADES HABITACIONAIS": 14,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": "SEM DENOMINAÇÃO",
+        "NOME DO EMPREENDIMENTO": "Rua do Plebiscito esquina  com a Rua OIindo João Moretto - ITAJU - SP",
         "PROPRIETARIO": "MARCIO ELI VIDEIRA",
         "PROTOCOLO": "PROTOCOLO",
         "SITUAÇÃO": null
@@ -3279,15 +3279,15 @@
     {
       "type": "Feature",
       "properties": {
-        "ANO ENTRADA": 2026,
+        "ANO ENTRADA": null,
         "ÁREA TOTAL DA GLEBA/M²": null,
-        "DATA DE ENTRADA": "27/03/2026",
+        "DATA DE ENTRADA": 2026,
         "DATA DO CERTIFICADO": null,
         "LOCALIZAÇÃO/ENDEREÇO": " Avenida  Salim Farah Maluf - 180 - SAO PAULO - SP",
-        "MUNICIPIO": "SAO PAULO",
+        "MUNICIPIO": 3550308,
         "Nº DE UNIDADES HABITACIONAIS": 8,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": "Vivaz Desmembramento Salim Farah Maluf",
+        "NOME DO EMPREENDIMENTO": " Avenida  Salim Farah Maluf - 180 - SAO PAULO - SP",
         "PROPRIETARIO": "CBR 189 EMPREENDIMENTOS IMOBILIARIOS LTDA",
         "PROTOCOLO": "PROTOCOLO",
         "SITUAÇÃO": null
@@ -3338,17 +3338,17 @@
       "type": "Feature",
       "properties": {
         "ANO ENTRADA": 2026,
-        "ÁREA TOTAL DA GLEBA/M²": null,
-        "DATA DE ENTRADA": "27/07/2026",
-        "DATA DO CERTIFICADO": null,
-        "LOCALIZAÇÃO/ENDEREÇO": "Rua Guajaras - lote 3 -  Jaçanã - SAO PAULO - SP",
-        "MUNICIPIO": "SAO PAULO",
+        "ÁREA TOTAL DA GLEBA/M²": "9472.55",
+        "DATA DE ENTRADA": 2026,
+        "DATA DO CERTIFICADO": "2026-10-06",
+        "LOCALIZAÇÃO/ENDEREÇO": "RUA GUAJARÁS - S/N° - JAÇANÃ",
+        "MUNICIPIO": 3550308,
         "Nº DE UNIDADES HABITACIONAIS": 2,
-        "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": "Lotes 3A e 3B",
+        "Nº DO CERTIFICADO": "2026-10-06",
+        "NOME DO EMPREENDIMENTO": "RUA GUAJARÁS - S/N° - JAÇANÃ",
         "PROPRIETARIO": "E.D.I. RIO BURITI EMPREENDIMENTOS IMOBILIÁRIOS SPE LTDA.",
         "PROTOCOLO": "PROTOCOLO",
-        "SITUAÇÃO": null
+        "SITUAÇÃO": "CERTIFICADO"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -3378,6 +3378,760 @@
               [
                 -46.57851271753368,
                 -23.465109185294377
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "ANO ENTRADA": null,
+        "ÁREA TOTAL DA GLEBA/M²": null,
+        "DATA DE ENTRADA": 2026,
+        "DATA DO CERTIFICADO": null,
+        "LOCALIZAÇÃO/ENDEREÇO": "RUA Olinto Carnielli - SANTA RITA DO PASSA QUATRO - SP",
+        "MUNICIPIO": 3547502,
+        "Nº DE UNIDADES HABITACIONAIS": 51,
+        "Nº DO CERTIFICADO": null,
+        "NOME DO EMPREENDIMENTO": "RUA Olinto Carnielli - SANTA RITA DO PASSA QUATRO - SP",
+        "PROPRIETARIO": "MUNICÍPIO DE SANTA RITA DO PASSA QUATRO",
+        "PROTOCOLO": "PROTOCOLO",
+        "SITUAÇÃO": null
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -47.47242994025967,
+                -21.72228099458526
+              ],
+              [
+                -47.47085380237899,
+                -21.720999053787175
+              ],
+              [
+                -47.471097246714415,
+                -21.720729210378863
+              ],
+              [
+                -47.47270243613128,
+                -21.721941571405456
+              ],
+              [
+                -47.47242994025967,
+                -21.72228099458526
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "ANO ENTRADA": null,
+        "ÁREA TOTAL DA GLEBA/M²": null,
+        "DATA DE ENTRADA": null,
+        "DATA DO CERTIFICADO": null,
+        "LOCALIZAÇÃO/ENDEREÇO": null,
+        "MUNICIPIO": null,
+        "Nº DE UNIDADES HABITACIONAIS": null,
+        "Nº DO CERTIFICADO": null,
+        "NOME DO EMPREENDIMENTO": null,
+        "PROPRIETARIO": null,
+        "PROTOCOLO": null,
+        "SITUAÇÃO": null
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -51.82919472222,
+                -21.86912749997499
+              ],
+              [
+                -51.829226111138986,
+                -21.869269722195
+              ],
+              [
+                -51.82925750000201,
+                -21.869411944470997
+              ],
+              [
+                -51.82928916669199,
+                -21.869554166690996
+              ],
+              [
+                -51.829320555554,
+                -21.869696388910004
+              ],
+              [
+                -51.82935194441702,
+                -21.869838611129993
+              ],
+              [
+                -51.82938333333699,
+                -21.869980833348997
+              ],
+              [
+                -51.829383333337006,
+                -21.869995000017
+              ],
+              [
+                -51.82938083335,
+                -21.87000916668499
+              ],
+              [
+                -51.82937555554901,
+                -21.870022222215997
+              ],
+              [
+                -51.82936805553201,
+                -21.870034722207
+              ],
+              [
+                -51.829358333355,
+                -21.870045555578997
+              ],
+              [
+                -51.829346666673,
+                -21.87005444444601
+              ],
+              [
+                -51.82933333331499,
+                -21.87006166669301
+              ],
+              [
+                -51.82930555557701,
+                -21.870071944467995
+              ],
+              [
+                -51.82927750001101,
+                -21.870082222241994
+              ],
+              [
+                -51.829249722215,
+                -21.870092500016
+              ],
+              [
+                -51.829221666649,
+                -21.870103055560005
+              ],
+              [
+                -51.829193888910005,
+                -21.870113333335002
+              ],
+              [
+                -51.829165833344,
+                -21.870123611109005
+              ],
+              [
+                -51.829128055543,
+                -21.869951944415998
+              ],
+              [
+                -51.8290902778,
+                -21.869780277781004
+              ],
+              [
+                -51.82905222223,
+                -21.869608611088996
+              ],
+              [
+                -51.829014444430015,
+                -21.86943694445299
+              ],
+              [
+                -51.82897666668701,
+                -21.86926527776099
+              ],
+              [
+                -51.82893861111701,
+                -21.869093888896007
+              ],
+              [
+                -51.82896416663801,
+                -21.869088888865
+              ],
+              [
+                -51.828989722218,
+                -21.86908388889101
+              ],
+              [
+                -51.829015277797,
+                -21.869078888860987
+              ],
+              [
+                -51.829040833319,
+                -21.86907416665699
+              ],
+              [
+                -51.82906638889801,
+                -21.869069166683992
+              ],
+              [
+                -51.82909194442,
+                -21.869064166653004
+              ],
+              [
+                -51.82909194442,
+                -21.869064166653004
+              ],
+              [
+                -51.829106944455,
+                -21.869062499976007
+              ],
+              [
+                -51.82912222220299,
+                -21.869063333343004
+              ],
+              [
+                -51.829136944468,
+                -21.869066666638993
+              ],
+              [
+                -51.829150833308994,
+                -21.869072222210004
+              ],
+              [
+                -51.82916361112701,
+                -21.869079999997993
+              ],
+              [
+                -51.82917444444101,
+                -21.869089722232005
+              ],
+              [
+                -51.829183611135996,
+                -21.869101111086007
+              ],
+              [
+                -51.829190277786,
+                -21.869113888903993
+              ],
+              [
+                -51.82919472222,
+                -21.86912749997499
+              ],
+              [
+                -51.82919472222,
+                -21.86912749997499
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "ANO ENTRADA": null,
+        "ÁREA TOTAL DA GLEBA/M²": null,
+        "DATA DE ENTRADA": null,
+        "DATA DO CERTIFICADO": null,
+        "LOCALIZAÇÃO/ENDEREÇO": null,
+        "MUNICIPIO": null,
+        "Nº DE UNIDADES HABITACIONAIS": null,
+        "Nº DO CERTIFICADO": null,
+        "NOME DO EMPREENDIMENTO": null,
+        "PROPRIETARIO": null,
+        "PROTOCOLO": null,
+        "SITUAÇÃO": null
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -51.828741111132,
+                -21.868198333345003
+              ],
+              [
+                -51.82891138886,
+                -21.868970000008005
+              ],
+              [
+                -51.82906444445101,
+                -21.868940277764995
+              ],
+              [
+                -51.82907888888901,
+                -21.868936388871003
+              ],
+              [
+                -51.82909250001699,
+                -21.868929999991007
+              ],
+              [
+                -51.82910472223799,
+                -21.868921388892996
+              ],
+              [
+                -51.829115277783,
+                -21.868911111119
+              ],
+              [
+                -51.829123611110006,
+                -21.868899444438007
+              ],
+              [
+                -51.82912944445,
+                -21.868886388907004
+              ],
+              [
+                -51.82913305557399,
+                -21.868872500008994
+              ],
+              [
+                -51.829133888883995,
+                -21.868858333340988
+              ],
+              [
+                -51.829132222206994,
+                -21.868844444442992
+              ],
+              [
+                -51.828996944465004,
+                -21.868232222193992
+              ],
+              [
+                -51.828996944465004,
+                -21.868232222193992
+              ],
+              [
+                -51.82899249997401,
+                -21.868218611122995
+              ],
+              [
+                -51.828985833324,
+                -21.868205833305
+              ],
+              [
+                -51.82897666668702,
+                -21.868194444451007
+              ],
+              [
+                -51.828965555545,
+                -21.868184722217
+              ],
+              [
+                -51.828953055554,
+                -21.868176944428996
+              ],
+              [
+                -51.82893888888601,
+                -21.868171388916
+              ],
+              [
+                -51.828924166679,
+                -21.86816805556201
+              ],
+              [
+                -51.82890916664401,
+                -21.868167222195012
+              ],
+              [
+                -51.828893888896,
+                -21.868168888872
+              ],
+              [
+                -51.828741111132,
+                -21.868198333345003
+              ],
+              [
+                -51.828741111132,
+                -21.868198333345003
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "ANO ENTRADA": null,
+        "ÁREA TOTAL DA GLEBA/M²": null,
+        "DATA DE ENTRADA": null,
+        "DATA DO CERTIFICADO": null,
+        "LOCALIZAÇÃO/ENDEREÇO": null,
+        "MUNICIPIO": null,
+        "Nº DE UNIDADES HABITACIONAIS": null,
+        "Nº DO CERTIFICADO": null,
+        "NOME DO EMPREENDIMENTO": null,
+        "PROPRIETARIO": null,
+        "PROTOCOLO": null,
+        "SITUAÇÃO": null
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -51.828713888875996,
+                -21.868074444456994
+              ],
+              [
+                -51.828739166685,
+                -21.868069722195997
+              ],
+              [
+                -51.828764722207,
+                -21.868064722222005
+              ],
+              [
+                -51.828790277786,
+                -21.868059722249004
+              ],
+              [
+                -51.828815555538,
+                -21.868054999988008
+              ],
+              [
+                -51.828841111118,
+                -21.868050000014996
+              ],
+              [
+                -51.82886666664,
+                -21.868044999984004
+              ],
+              [
+                -51.82888111113499,
+                -21.868041111089997
+              ],
+              [
+                -51.828894722206,
+                -21.86803472221001
+              ],
+              [
+                -51.828906944427,
+                -21.868026111112
+              ],
+              [
+                -51.828917500028,
+                -21.868015833338
+              ],
+              [
+                -51.82892583335601,
+                -21.86800416665699
+              ],
+              [
+                -51.828931666639015,
+                -21.867991111125995
+              ],
+              [
+                -51.82893527776301,
+                -21.867977222227992
+              ],
+              [
+                -51.828936111130005,
+                -21.867963055560004
+              ],
+              [
+                -51.828934444453,
+                -21.867949166662005
+              ],
+              [
+                -51.828934444453,
+                -21.867949166662005
+              ],
+              [
+                -51.828881111135,
+                -21.867708611134002
+              ],
+              [
+                -51.82882805553,
+                -21.867468055548
+              ],
+              [
+                -51.82877499998101,
+                -21.867227222250005
+              ],
+              [
+                -51.82872166666299,
+                -21.866986666665003
+              ],
+              [
+                -51.828668611115,
+                -21.866746111136994
+              ],
+              [
+                -51.828615277797006,
+                -21.86650555555099
+              ],
+              [
+                -51.828615277797006,
+                -21.86650555555099
+              ],
+              [
+                -51.828611111134,
+                -21.866491944422997
+              ],
+              [
+                -51.828604166656,
+                -21.866479444432002
+              ],
+              [
+                -51.828595277789006,
+                -21.86646805557801
+              ],
+              [
+                -51.828584166647,
+                -21.866458333343992
+              ],
+              [
+                -51.828571388887,
+                -21.866450555555993
+              ],
+              [
+                -51.82855749998901,
+                -21.866444722216
+              ],
+              [
+                -51.828542777781,
+                -21.866441666688996
+              ],
+              [
+                -51.82852749997599,
+                -21.866440833322002
+              ],
+              [
+                -51.828512499998006,
+                -21.866442499999007
+              ],
+              [
+                -51.828487222246,
+                -21.866447222202005
+              ],
+              [
+                -51.828461666667,
+                -21.866452222233008
+              ],
+              [
+                -51.828436388914994,
+                -21.866456944436997
+              ],
+              [
+                -51.828410833335,
+                -21.866461944467996
+              ],
+              [
+                -51.828385555583004,
+                -21.866466944441004
+              ],
+              [
+                -51.82836027777401,
+                -21.866471666644998
+              ],
+              [
+                -51.828419166663,
+                -21.866738888888985
+              ],
+              [
+                -51.828478055551,
+                -21.867006111133005
+              ],
+              [
+                -51.82853694444001,
+                -21.867273055551
+              ],
+              [
+                -51.82859583332899,
+                -21.867540277795005
+              ],
+              [
+                -51.828654722217,
+                -21.867807499982003
+              ],
+              [
+                -51.828713888875996,
+                -21.868074444456994
+              ],
+              [
+                -51.828713888875996,
+                -21.868074444456994
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "ANO ENTRADA": null,
+        "ÁREA TOTAL DA GLEBA/M²": null,
+        "DATA DE ENTRADA": null,
+        "DATA DO CERTIFICADO": null,
+        "LOCALIZAÇÃO/ENDEREÇO": null,
+        "MUNICIPIO": null,
+        "Nº DE UNIDADES HABITACIONAIS": null,
+        "Nº DO CERTIFICADO": null,
+        "NOME DO EMPREENDIMENTO": null,
+        "PROPRIETARIO": null,
+        "PROTOCOLO": null,
+        "SITUAÇÃO": null
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -51.828484999972,
+                -21.866318611111005
+              ],
+              [
+                -51.82845972222,
+                -21.866323333315
+              ],
+              [
+                -51.82843444446799,
+                -21.866328333344995
+              ],
+              [
+                -51.82840888888901,
+                -21.86633305554899
+              ],
+              [
+                -51.828383611136,
+                -21.86633805557999
+              ],
+              [
+                -51.82835833332701,
+                -21.866343055553006
+              ],
+              [
+                -51.82833277780501,
+                -21.866347777756992
+              ],
+              [
+                -51.828322499974,
+                -21.866301666686002
+              ],
+              [
+                -51.828312500027,
+                -21.86625527778899
+              ],
+              [
+                -51.828302222195,
+                -21.866208888890995
+              ],
+              [
+                -51.828291944421004,
+                -21.866162777763012
+              ],
+              [
+                -51.828281666647,
+                -21.866116388866015
+              ],
+              [
+                -51.828271666642,
+                -21.86607027779501
+              ],
+              [
+                -51.828271666642,
+                -21.86607027779501
+              ],
+              [
+                -51.82831166666,
+                -21.866065277765
+              ],
+              [
+                -51.828351944447,
+                -21.866060277790996
+              ],
+              [
+                -51.828391944464,
+                -21.86605527776
+              ],
+              [
+                -51.828432222194,
+                -21.86605027778701
+              ],
+              [
+                -51.828472499981,
+                -21.866045277756
+              ],
+              [
+                -51.828512499998006,
+                -21.86604027778299
+              ],
+              [
+                -51.828512499998006,
+                -21.86604027778299
+              ],
+              [
+                -51.828519166648,
+                -21.866070833335
+              ],
+              [
+                -51.828526111126,
+                -21.866101111118
+              ],
+              [
+                -51.828532777776005,
+                -21.866131388901
+              ],
+              [
+                -51.82853944442701,
+                -21.866161666684004
+              ],
+              [
+                -51.828546111135005,
+                -21.866192222235988
+              ],
+              [
+                -51.82855277778501,
+                -21.866222500018996
+              ],
+              [
+                -51.828554444462,
+                -21.86623666668699
+              ],
+              [
+                -51.82855361109501,
+                -21.866250833354997
+              ],
+              [
+                -51.828550277798016,
+                -21.866264444425994
+              ],
+              [
+                -51.828544166688,
+                -21.866277500014004
+              ],
+              [
+                -51.82853583336001,
+                -21.866289444464996
+              ],
+              [
+                -51.828525277759,
+                -21.866299722238995
+              ],
+              [
+                -51.828513333308,
+                -21.866308055566996
+              ],
+              [
+                -51.828499722237,
+                -21.866314444447003
+              ],
+              [
+                -51.828484999972,
+                -21.866318611111005
+              ],
+              [
+                -51.828484999972,
+                -21.866318611111005
               ]
             ]
           ]
