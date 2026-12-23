@@ -301,14 +301,11 @@ export default function App() {
                       if (item.popupTitleField) {
                         lyr.popupTitleField = item.popupTitleField;
                       }
-                      if (Array.isArray(item.popupVisibleFields) && item.popupVisibleFields.length > 0) {
+                      if (Array.isArray(item.popupVisibleFields)) {
                         lyr.popupVisibleFields = item.popupVisibleFields;
                       }
-                      if (Array.isArray(item.popupFieldOrder) && item.popupFieldOrder.length > 0) {
+                      if (Array.isArray(item.popupFieldOrder)) {
                         lyr.popupFieldOrder = item.popupFieldOrder;
-                        if (!lyr.propertiesSchema || lyr.propertiesSchema.length === 0) {
-                          lyr.propertiesSchema = item.popupFieldOrder.map((f: string) => createDefaultPropertySchema(f));
-                        }
                       }
                       if (item.serviceType) lyr.serviceType = item.serviceType;
                       if (item.isServiceLayer !== undefined) lyr.isServiceLayer = Boolean(item.isServiceLayer);
@@ -336,10 +333,8 @@ export default function App() {
                   if (item.thematic) lyr.thematic = item.thematic;
                   if (item.isHeatmap !== undefined) lyr.isHeatmap = Boolean(item.isHeatmap);
                   if (item.popupTitleField) lyr.popupTitleField = item.popupTitleField;
-                  if (Array.isArray(item.popupVisibleFields) && item.popupVisibleFields.length > 0) {
-                    lyr.popupVisibleFields = item.popupVisibleFields;
-                  }
-                  if (Array.isArray(item.popupFieldOrder) && item.popupFieldOrder.length > 0) {
+                  if (Array.isArray(item.popupVisibleFields)) lyr.popupVisibleFields = item.popupVisibleFields;
+                  if (Array.isArray(item.popupFieldOrder)) {
                     lyr.popupFieldOrder = item.popupFieldOrder;
                     lyr.propertiesSchema = item.popupFieldOrder.map((f: string) => createDefaultPropertySchema(f));
                   }
@@ -540,23 +535,6 @@ export default function App() {
             };
           });
 
-          const validSchemaKeys = new Set(refreshedSchema.map(s => s.key));
-          const preservedOrder = (layer.popupFieldOrder && layer.popupFieldOrder.length > 0)
-            ? layer.popupFieldOrder.filter(k => validSchemaKeys.has(k))
-            : [];
-          const missingOrderKeys = refreshedSchema.map(s => s.key).filter(k => !preservedOrder.includes(k));
-          const reconciledPopupFieldOrder = [...preservedOrder, ...missingOrderKeys];
-
-          const reconciledPopupVisibleFields =
-            layer.popupVisibleFields && layer.popupVisibleFields.length > 0
-              ? layer.popupVisibleFields.filter(k => validSchemaKeys.has(k))
-              : undefined;
-
-          const reconciledPopupTitleField =
-            layer.popupTitleField && validSchemaKeys.has(layer.popupTitleField)
-              ? layer.popupTitleField
-              : undefined;
-
           const updatedLayer: GisLayer = {
             ...layer,
             data: validCollection,
@@ -569,11 +547,9 @@ export default function App() {
             featureCount: updatedFeatures.length,
             geometryType: detectGeometryType(updatedFeatures),
             propertiesSchema: refreshedSchema, // Mantém RIGOROSAMENTE o padrão da camada!
-            popupFieldOrder: reconciledPopupFieldOrder,
-            popupVisibleFields: reconciledPopupVisibleFields && reconciledPopupVisibleFields.length > 0
-              ? reconciledPopupVisibleFields
-              : undefined,
-            popupTitleField: reconciledPopupTitleField,
+            popupFieldOrder: (layer.popupFieldOrder && layer.popupFieldOrder.length > 0)
+              ? layer.popupFieldOrder
+              : refreshedSchema.map(s => s.key),
             filters: [], // Reseta filtros locais para exibir todas as feições recém-carregadas
             filteredCount: updatedFeatures.length,
             bbox: newBbox,
@@ -789,8 +765,7 @@ export default function App() {
         const stdKey = schemaProp.key;
         const sourceCol = mapping[stdKey];
 
-        // Respeita estritamente a ligação escolhida pelo usuário no modal:
-        // se não houver coluna vinculada (''), mantém null (sem sobrescrever com coluna homônima)
+        // Respeita estritamente a ligação escolhida pelo usuário no modal
         if (sourceCol) {
           const mappedVal = uploadProps[sourceCol];
           standardProps[stdKey] = mappedVal !== undefined ? mappedVal : null;
@@ -1416,131 +1391,76 @@ export default function App() {
 
   // Field Manipulation & Geometry Editing Handlers
   const handleRenameField = (layerId: string, oldKey: string, newKey: string) => {
-    setLayers(prev => {
-      const updated = prev.map(l => {
-        if (l.id !== layerId) return l;
+    setLayers(prev => prev.map(l => {
+      if (l.id !== layerId) return l;
 
-        const updatedFeatures = l.data.features.map(f => {
-          const origProps = f.properties || {};
-          const newProps: Record<string, any> = {};
-          // Preserve key order while renaming oldKey -> newKey
-          Object.keys(origProps).forEach(k => {
-            if (k === oldKey) {
-              newProps[newKey] = origProps[oldKey];
-            } else {
-              newProps[k] = origProps[k];
-            }
-          });
-          if (!(newKey in newProps) && oldKey in origProps) {
-            newProps[newKey] = origProps[oldKey];
-          }
-          return { ...f, properties: newProps };
-        });
-
-        const updatedCollection: GeoJSON.FeatureCollection = {
-          ...l.data,
-          features: updatedFeatures
-        };
-
-        const extractedMap = new Map(extractPropertySchemas(updatedFeatures).map(s => [s.key, s]));
-        const newSchema = l.propertiesSchema.map(s => {
-          if (s.key === oldKey) {
-            return extractedMap.get(newKey) || { ...s, key: newKey };
-          }
-          return extractedMap.get(s.key) || s;
-        });
-
-        const updatedPopupFieldOrder = l.popupFieldOrder && l.popupFieldOrder.length > 0
-          ? l.popupFieldOrder.map(k => (k === oldKey ? newKey : k))
-          : newSchema.map(s => s.key);
-
-        const updatedPopupVisibleFields = l.popupVisibleFields && l.popupVisibleFields.length > 0
-          ? l.popupVisibleFields.map(k => (k === oldKey ? newKey : k))
-          : l.popupVisibleFields;
-
-        const updatedPopupTitleField = l.popupTitleField === oldKey ? newKey : l.popupTitleField;
-
-        let newThematic = l.thematic;
-        if (newThematic && newThematic.property === oldKey) {
-          newThematic = { ...newThematic, property: newKey };
+      const updatedFeatures = l.data.features.map(f => {
+        const newProps = { ...(f.properties || {}) };
+        if (oldKey in newProps) {
+          newProps[newKey] = newProps[oldKey];
+          delete newProps[oldKey];
         }
-
-        const updatedFilters = l.filters.map(f => f.property === oldKey ? { ...f, property: newKey } : f);
-
-        return {
-          ...l,
-          data: updatedCollection,
-          propertiesSchema: newSchema,
-          popupFieldOrder: updatedPopupFieldOrder,
-          popupVisibleFields: updatedPopupVisibleFields,
-          popupTitleField: updatedPopupTitleField,
-          thematic: newThematic,
-          filters: updatedFilters
-        };
+        return { ...f, properties: newProps };
       });
-      persistLayers(updated);
-      setPublishedLayers(updated);
-      return updated;
-    });
+
+      const updatedCollection: GeoJSON.FeatureCollection = {
+        ...l.data,
+        features: updatedFeatures
+      };
+
+      const newSchema = extractPropertySchemas(updatedFeatures);
+
+      let newThematic = l.thematic;
+      if (newThematic && newThematic.property === oldKey) {
+        newThematic = { ...newThematic, property: newKey };
+      }
+
+      const updatedFilters = l.filters.map(f => f.property === oldKey ? { ...f, property: newKey } : f);
+
+      return {
+        ...l,
+        data: updatedCollection,
+        propertiesSchema: newSchema,
+        thematic: newThematic,
+        filters: updatedFilters
+      };
+    }));
 
     showToast(`Campo "${oldKey}" renomeado para "${newKey}"!`);
   };
 
   const handleDeleteField = (layerId: string, fieldKey: string) => {
-    setLayers(prev => {
-      const updated = prev.map(l => {
-        if (l.id !== layerId) return l;
+    setLayers(prev => prev.map(l => {
+      if (l.id !== layerId) return l;
 
-        const updatedFeatures = l.data.features.map(f => {
-          const newProps = { ...(f.properties || {}) };
-          delete newProps[fieldKey];
-          return { ...f, properties: newProps };
-        });
-
-        const updatedCollection: GeoJSON.FeatureCollection = {
-          ...l.data,
-          features: updatedFeatures
-        };
-
-        const extractedMap = new Map(extractPropertySchemas(updatedFeatures).map(s => [s.key, s]));
-        const newSchema = l.propertiesSchema
-          .filter(s => s.key !== fieldKey)
-          .map(s => extractedMap.get(s.key) || s);
-
-        const updatedPopupFieldOrder = l.popupFieldOrder && l.popupFieldOrder.length > 0
-          ? l.popupFieldOrder.filter(k => k !== fieldKey)
-          : undefined;
-
-        const updatedPopupVisibleFields = l.popupVisibleFields && l.popupVisibleFields.length > 0
-          ? l.popupVisibleFields.filter(k => k !== fieldKey)
-          : undefined;
-
-        const updatedPopupTitleField = l.popupTitleField === fieldKey ? undefined : l.popupTitleField;
-
-        let newThematic = l.thematic;
-        if (newThematic && newThematic.property === fieldKey) {
-          newThematic = { ...newThematic, enabled: false };
-        }
-
-        const updatedFilters = l.filters.filter(f => f.property !== fieldKey);
-
-        return {
-          ...l,
-          data: updatedCollection,
-          propertiesSchema: newSchema,
-          popupFieldOrder: updatedPopupFieldOrder,
-          popupVisibleFields: updatedPopupVisibleFields && updatedPopupVisibleFields.length > 0
-            ? updatedPopupVisibleFields
-            : undefined,
-          popupTitleField: updatedPopupTitleField,
-          thematic: newThematic,
-          filters: updatedFilters
-        };
+      const updatedFeatures = l.data.features.map(f => {
+        const newProps = { ...(f.properties || {}) };
+        delete newProps[fieldKey];
+        return { ...f, properties: newProps };
       });
-      persistLayers(updated);
-      setPublishedLayers(updated);
-      return updated;
-    });
+
+      const updatedCollection: GeoJSON.FeatureCollection = {
+        ...l.data,
+        features: updatedFeatures
+      };
+
+      const newSchema = extractPropertySchemas(updatedFeatures);
+
+      let newThematic = l.thematic;
+      if (newThematic && newThematic.property === fieldKey) {
+        newThematic = { ...newThematic, enabled: false };
+      }
+
+      const updatedFilters = l.filters.filter(f => f.property !== fieldKey);
+
+      return {
+        ...l,
+        data: updatedCollection,
+        propertiesSchema: newSchema,
+        thematic: newThematic,
+        filters: updatedFilters
+      };
+    }));
 
     showToast(`Campo "${fieldKey}" excluído com sucesso!`);
   };
@@ -1563,36 +1483,15 @@ export default function App() {
           features: updatedFeatures
         };
 
-        const extractedMap = new Map(extractPropertySchemas(updatedFeatures).map(s => [s.key, s]));
-        const existingOrdered = l.propertiesSchema.map(s => extractedMap.get(s.key) || s);
-        const addedSchema = extractedMap.get(fieldName) || {
-          key: fieldName,
-          type: fieldType,
-          uniqueValuesCount: defaultValue !== '' ? 1 : 0,
-          sampleValues: defaultValue !== '' ? [defaultValue] : []
-        };
-        const newSchema = existingOrdered.some(s => s.key === fieldName)
-          ? existingOrdered
-          : [...existingOrdered, addedSchema];
-
-        const updatedPopupFieldOrder = l.popupFieldOrder && l.popupFieldOrder.length > 0
-          ? (l.popupFieldOrder.includes(fieldName) ? l.popupFieldOrder : [...l.popupFieldOrder, fieldName])
-          : newSchema.map(s => s.key);
-
-        const updatedPopupVisibleFields = l.popupVisibleFields && l.popupVisibleFields.length > 0
-          ? (l.popupVisibleFields.includes(fieldName) ? l.popupVisibleFields : [...l.popupVisibleFields, fieldName])
-          : l.popupVisibleFields;
+        const newSchema = extractPropertySchemas(updatedFeatures);
 
         return {
           ...l,
           data: updatedCollection,
-          propertiesSchema: newSchema,
-          popupFieldOrder: updatedPopupFieldOrder,
-          popupVisibleFields: updatedPopupVisibleFields
+          propertiesSchema: newSchema
         };
       });
       persistLayers(updated);
-      setPublishedLayers(updated);
       return updated;
     });
 
@@ -1652,7 +1551,6 @@ export default function App() {
         };
       });
       persistLayers(updated);
-      setPublishedLayers(updated);
       return updated;
     });
 
@@ -1669,83 +1567,66 @@ export default function App() {
         if (l.id !== layerId) return l;
         return {
           ...l,
-          ...(popupVisibleFields !== undefined ? { popupVisibleFields } : {}),
+          ...(popupVisibleFields ? { popupVisibleFields } : {}),
           ...(popupTitleField !== undefined ? { popupTitleField } : {})
         };
       });
       persistLayers(updated);
-      setPublishedLayers(updated);
       return updated;
     });
   };
 
   const handleUpdateCellValue = (layerId: string, featureIndex: number, fieldKey: string, value: any) => {
-    setLayers(prev => {
-      const updated = prev.map(l => {
-        if (l.id !== layerId) return l;
+    setLayers(prev => prev.map(l => {
+      if (l.id !== layerId) return l;
 
-        const updatedFeatures = [...l.data.features];
-        if (updatedFeatures[featureIndex]) {
-          const feat = updatedFeatures[featureIndex];
-          const newProps = { ...(feat.properties || {}) };
-          newProps[fieldKey] = value;
-          updatedFeatures[featureIndex] = { ...feat, properties: newProps };
-        }
+      const updatedFeatures = [...l.data.features];
+      if (updatedFeatures[featureIndex]) {
+        const feat = updatedFeatures[featureIndex];
+        const newProps = { ...(feat.properties || {}) };
+        newProps[fieldKey] = value;
+        updatedFeatures[featureIndex] = { ...feat, properties: newProps };
+      }
 
-        const updatedCollection: GeoJSON.FeatureCollection = {
-          ...l.data,
-          features: updatedFeatures
-        };
+      const updatedCollection: GeoJSON.FeatureCollection = {
+        ...l.data,
+        features: updatedFeatures
+      };
 
-        const extractedMap = new Map(extractPropertySchemas(updatedFeatures).map(s => [s.key, s]));
-        const newSchema = l.propertiesSchema.length > 0
-          ? l.propertiesSchema.map(s => extractedMap.get(s.key) || s)
-          : Array.from(extractedMap.values());
+      const newSchema = extractPropertySchemas(updatedFeatures);
 
-        return {
-          ...l,
-          data: updatedCollection,
-          propertiesSchema: newSchema
-        };
-      });
-      persistLayers(updated);
-      setPublishedLayers(updated);
-      return updated;
-    });
+      return {
+        ...l,
+        data: updatedCollection,
+        propertiesSchema: newSchema
+      };
+    }));
 
     showToast('Valor atualizado com sucesso!');
   };
 
   const handleDeleteFeature = (layerId: string, featureIndex: number) => {
-    setLayers(prev => {
-      const updated = prev.map(l => {
-        if (l.id !== layerId) return l;
+    setLayers(prev => prev.map(l => {
+      if (l.id !== layerId) return l;
 
-        const updatedFeatures = l.data.features.filter((_, idx) => idx !== featureIndex);
-        const updatedCollection: GeoJSON.FeatureCollection = {
-          ...l.data,
-          features: updatedFeatures
-        };
+      const updatedFeatures = l.data.features.filter((_, idx) => idx !== featureIndex);
+      const updatedCollection: GeoJSON.FeatureCollection = {
+        ...l.data,
+        features: updatedFeatures
+      };
 
-        const extractedMap = new Map(extractPropertySchemas(updatedFeatures).map(s => [s.key, s]));
-        const newSchema = l.propertiesSchema.length > 0
-          ? l.propertiesSchema.map(s => extractedMap.get(s.key) || s)
-          : Array.from(extractedMap.values());
-        const bbox = calculateBoundingBox(updatedFeatures);
+      const newSchema = extractPropertySchemas(updatedFeatures);
+      const bbox = calculateBoundingBox(updatedFeatures);
 
-        return {
-          ...l,
-          data: updatedCollection,
-          featureCount: updatedFeatures?.length || 0,
-          filteredCount: updatedFeatures?.length || 0,
-          propertiesSchema: newSchema,
-          bbox
-        };
-      });
-      persistLayers(updated);
-      setPublishedLayers(updated);
-      return updated;
-    });
+      return {
+        ...l,
+        data: updatedCollection,
+        featureCount: updatedFeatures?.length || 0,
+        filteredCount: updatedFeatures?.length || 0,
+        propertiesSchema: newSchema,
+        bbox
+      };
+    }));
 
     showToast('Feição excluída com sucesso!');
   };
@@ -1782,45 +1663,31 @@ export default function App() {
   }, [layers, activeLayer]);
 
   const handleUpdateFeatureProperties = (layerId: string, featureIndex: number, updatedProperties: Record<string, any>) => {
-    setLayers(prev => {
-      const updated = prev.map(l => {
-        if (l.id !== layerId) return l;
+    setLayers(prev => prev.map(l => {
+      if (l.id !== layerId) return l;
 
-        const updatedFeatures = [...l.data.features];
-        if (updatedFeatures[featureIndex]) {
-          const feat = updatedFeatures[featureIndex];
-          updatedFeatures[featureIndex] = {
-            ...feat,
-            properties: { ...updatedProperties }
-          };
-        }
-
-        const updatedCollection: GeoJSON.FeatureCollection = {
-          ...l.data,
-          features: updatedFeatures
+      const updatedFeatures = [...l.data.features];
+      if (updatedFeatures[featureIndex]) {
+        const feat = updatedFeatures[featureIndex];
+        updatedFeatures[featureIndex] = {
+          ...feat,
+          properties: { ...updatedProperties }
         };
+      }
 
-        const extractedMap = new Map(extractPropertySchemas(updatedFeatures).map(s => [s.key, s]));
-        const preservedSchema = l.propertiesSchema.map(s => extractedMap.get(s.key) || s);
-        const existingKeys = new Set(preservedSchema.map(s => s.key));
-        const extraKeys = Array.from(extractedMap.values()).filter(s => !existingKeys.has(s.key));
-        const newSchema = [...preservedSchema, ...extraKeys];
+      const updatedCollection: GeoJSON.FeatureCollection = {
+        ...l.data,
+        features: updatedFeatures
+      };
 
-        const updatedPopupFieldOrder = l.popupFieldOrder && l.popupFieldOrder.length > 0 && extraKeys.length > 0
-          ? [...l.popupFieldOrder, ...extraKeys.map(s => s.key).filter(k => !l.popupFieldOrder!.includes(k))]
-          : l.popupFieldOrder;
+      const newSchema = extractPropertySchemas(updatedFeatures);
 
-        return {
-          ...l,
-          data: updatedCollection,
-          propertiesSchema: newSchema,
-          popupFieldOrder: updatedPopupFieldOrder
-        };
-      });
-      persistLayers(updated);
-      setPublishedLayers(updated);
-      return updated;
-    });
+      return {
+        ...l,
+        data: updatedCollection,
+        propertiesSchema: newSchema
+      };
+    }));
 
     setInspectorFeature(prev => prev ? { ...prev, properties: { ...updatedProperties } } : null);
     showToast('Atributos da feição atualizados com sucesso!');
