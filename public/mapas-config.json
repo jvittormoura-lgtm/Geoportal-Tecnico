@@ -1,47 +1,8 @@
 {
-  "updatedAt": 1797960443384,
+  "updatedAt": 1798041460690,
   "camadas_fixas": [
     {
-      "id": "layer_1797960087441_llc6",
-      "nome": "Loteamentos e Cj. Habitacionais",
-      "arquivo": "data/loteamentos_e_cj_habitacionais.geojson",
-      "visivel": true,
-      "opacity": 1,
-      "ignoreGlobalFilter": false,
-      "bbox": [
-        -53.05994382801822,
-        -24.717933450437346,
-        -44.3168554788889,
-        -19.909089018976807
-      ],
-      "popupVisibleFields": [],
-      "popupFieldOrder": [
-        "ANO ENTRADA",
-        "ÁREA TOTAL DA GLEBA/M²",
-        "DATA DE ENTRADA",
-        "DATA DO CERTIFICADO",
-        "LOCALIZAÇÃO/ENDEREÇO",
-        "MUNICIPIO",
-        "Nº DE UNIDADES HABITACIONAIS",
-        "Nº DO CERTIFICADO",
-        "NOME DO EMPREENDIMENTO",
-        "PROPRIETARIO",
-        "PROTOCOLO",
-        "SITUAÇÃO"
-      ],
-      "estilo": {
-        "fillColor": "#ef4444",
-        "strokeColor": "#ef4444",
-        "strokeWidth": 2,
-        "fillOpacity": 0.45,
-        "strokeOpacity": 0.9,
-        "pointRadius": 7,
-        "pointShape": "circle",
-        "smoothFactor": 1.5
-      }
-    },
-    {
-      "id": "layer_1797960087722_6xtb",
+      "id": "layer_1798038326013_uhee",
       "nome": "Condominios Protocolados",
       "arquivo": "data/condominios_protocolados.geojson",
       "visivel": true,
@@ -80,7 +41,46 @@
       }
     },
     {
-      "id": "layer_1797960088008_99vh",
+      "id": "layer_1798038326142_l3jv",
+      "nome": "Loteamentos e Conj. Habitacionais",
+      "arquivo": "data/loteamentos_e_conj_habitacionais.geojson",
+      "visivel": true,
+      "opacity": 1,
+      "ignoreGlobalFilter": false,
+      "bbox": [
+        -53.05994382801822,
+        -24.717933450437346,
+        -44.3168554788889,
+        -19.909089018976807
+      ],
+      "popupVisibleFields": [],
+      "popupFieldOrder": [
+        "PROTOCOLO",
+        "ANO ENTRADA",
+        "MUNICIPIO",
+        "NOME DO EMPREENDIMENTO",
+        "PROPRIETARIO",
+        "LOCALIZAÇÃO/ENDEREÇO",
+        "ÁREA TOTAL DA GLEBA/M²",
+        "Nº DE UNIDADES HABITACIONAIS",
+        "DATA DE ENTRADA",
+        "DATA DO CERTIFICADO",
+        "Nº DO CERTIFICADO",
+        "SITUAÇÃO"
+      ],
+      "estilo": {
+        "fillColor": "#ef4444",
+        "strokeColor": "#ef4444",
+        "strokeWidth": 2,
+        "fillOpacity": 0.45,
+        "strokeOpacity": 0.9,
+        "pointRadius": 7,
+        "pointShape": "circle",
+        "smoothFactor": 1.5
+      }
+    },
+    {
+      "id": "layer_1798038326273_h5uy",
       "nome": "Condominios Dispensados",
       "arquivo": "data/condominios_dispensados.geojson",
       "visivel": true,
@@ -118,7 +118,7 @@
       }
     },
     {
-      "id": "layer_1797960088172_q7hy",
+      "id": "layer_1798038326402_04u8",
       "nome": "Desmembramentos Dispensados",
       "arquivo": "data/desmembramentos_dispensados.geojson",
       "visivel": true,
@@ -155,7 +155,7 @@
       }
     },
     {
-      "id": "layer_1797960088326_e35r",
+      "id": "layer_1798038326533_3erc",
       "nome": "Desmembramentos Protocolados",
       "arquivo": "data/desmembramentos_protocolados.geojson",
       "visivel": true,
