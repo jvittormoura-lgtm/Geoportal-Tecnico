@@ -11,18 +11,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "16603",
         "ANO ENTRADA": null,
+        "MUNICIPIO": "MOGI DAS CRUZES",
+        "PROPRIETARIO": "MRV ENGENHARIA E PARTICIPAÇÕES",
+        "LOCALIZAÇÃO/ENDEREÇO": null,
+        "NOME DO EMPREENDIMENTO": "\"AREA MARYLAND\"",
+        "Nº DE UNIDADES HABITACIONAIS": 2,
         "ÁREA TOTAL DA GLEBA/M²": null,
         "DATA DE ENTRADA": 2019,
         "DATA DO CERTIFICADO": null,
-        "LOCALIZAÇÃO/ENDEREÇO": null,
-        "MUNICIPIO": 3530607,
-        "Nº DE UNIDADES HABITACIONAIS": 2,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": null,
-        "PROPRIETARIO": "MRV ENGENHARIA E PARTICIPAÇÕES",
-        "PROTOCOLO": "PROTOCOLO",
-        "SITUAÇÃO": "CANCELADO"
+        "SITUAÇÃO": "CANCELADO",
+        "TIPO DE EMPREENDIMENTO": "HORIZONTAL"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -61,18 +62,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "16604",
         "ANO ENTRADA": null,
+        "MUNICIPIO": "MOGI DAS CRUZES",
+        "PROPRIETARIO": "MRV ENGENHARIA E PARTICIPAÇÕES",
+        "LOCALIZAÇÃO/ENDEREÇO": null,
+        "NOME DO EMPREENDIMENTO": "\"AREA MAKTUB\"",
+        "Nº DE UNIDADES HABITACIONAIS": 5,
         "ÁREA TOTAL DA GLEBA/M²": null,
         "DATA DE ENTRADA": 2019,
         "DATA DO CERTIFICADO": null,
-        "LOCALIZAÇÃO/ENDEREÇO": null,
-        "MUNICIPIO": 3530607,
-        "Nº DE UNIDADES HABITACIONAIS": 5,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": null,
-        "PROPRIETARIO": "MRV ENGENHARIA E PARTICIPAÇÕES",
-        "PROTOCOLO": "PROTOCOLO",
-        "SITUAÇÃO": "CANCELADO"
+        "SITUAÇÃO": "CANCELADO",
+        "TIPO DE EMPREENDIMENTO": "HORIZONTAL"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -119,18 +121,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "17207",
         "ANO ENTRADA": 2020,
+        "MUNICIPIO": "FRANCA",
+        "PROPRIETARIO": "NADIA RODRIGUES ALVES MARCONDES LUZ LIMA",
+        "LOCALIZAÇÃO/ENDEREÇO": "AV. ADHEMAR PEREIRA DE BARROS Nº 5061, AV.SANTA CRUZ, RUA ALBINO MARQUES E RUA SANTO ESTEFANI – CHÁCARA SANTA RITA",
+        "NOME DO EMPREENDIMENTO": "SEM DENOMINAÇÃO",
+        "Nº DE UNIDADES HABITACIONAIS": 24,
         "ÁREA TOTAL DA GLEBA/M²": "18910",
         "DATA DE ENTRADA": 2020,
         "DATA DO CERTIFICADO": "2020-12-15",
-        "LOCALIZAÇÃO/ENDEREÇO": "AV. ADHEMAR PEREIRA DE BARROS Nº 5061, AV.SANTA CRUZ, RUA ALBINO MARQUES E RUA SANTO ESTEFANI – CHÁCARA SANTA RITA",
-        "MUNICIPIO": 3516200,
-        "Nº DE UNIDADES HABITACIONAIS": 24,
         "Nº DO CERTIFICADO": "2020-12-15",
-        "NOME DO EMPREENDIMENTO": "AV. ADHEMAR PEREIRA DE BARROS Nº 5061, AV.SANTA CRUZ, RUA ALBINO MARQUES E RUA SANTO ESTEFANI – CHÁCARA SANTA RITA",
-        "PROPRIETARIO": "NADIA RODRIGUES ALVES MARCONDES LUZ LIMA",
-        "PROTOCOLO": "PROTOCOLO",
-        "SITUAÇÃO": "CERTIFICADO"
+        "SITUAÇÃO": "CERTIFICADO",
+        "TIPO DE EMPREENDIMENTO": "HORIZONTAL"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -257,18 +260,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "17822",
         "ANO ENTRADA": 2022,
+        "MUNICIPIO": "BOITUVA",
+        "PROPRIETARIO": "TÁTIL INCORPORAÇÃO E CONSTRUÇÃO LTDA",
+        "LOCALIZAÇÃO/ENDEREÇO": "AVENIDA PAU-BRASIL – BAIRRO PAU D’ALHO, OU SANTO ANTONIO OU SANTO ANTONIO VELHO, OU AINDA CAMPO DE BOITUVA",
+        "NOME DO EMPREENDIMENTO": "SEM DENOMINAÇÃO",
+        "Nº DE UNIDADES HABITACIONAIS": 23,
         "ÁREA TOTAL DA GLEBA/M²": "121352.85",
         "DATA DE ENTRADA": 2021,
         "DATA DO CERTIFICADO": "2022-11-08",
-        "LOCALIZAÇÃO/ENDEREÇO": "AVENIDA PAU-BRASIL – BAIRRO PAU D’ALHO, OU SANTO ANTONIO OU SANTO ANTONIO VELHO, OU AINDA CAMPO DE BOITUVA",
-        "MUNICIPIO": 3507001,
-        "Nº DE UNIDADES HABITACIONAIS": 23,
         "Nº DO CERTIFICADO": "2022-11-08",
-        "NOME DO EMPREENDIMENTO": "AVENIDA PAU-BRASIL – BAIRRO PAU D’ALHO, OU SANTO ANTONIO OU SANTO ANTONIO VELHO, OU AINDA CAMPO DE BOITUVA",
-        "PROPRIETARIO": "TÁTIL INCORPORAÇÃO E CONSTRUÇÃO LTDA",
-        "PROTOCOLO": "PROTOCOLO",
-        "SITUAÇÃO": "CERTIFICADO"
+        "SITUAÇÃO": "CERTIFICADO",
+        "TIPO DE EMPREENDIMENTO": "HORIZONTAL"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -623,18 +627,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "8548",
         "ANO ENTRADA": null,
+        "MUNICIPIO": "MOGI DAS CRUZES",
+        "PROPRIETARIO": "MKP INCORPORADORA E IMOBILIÁRIA  LTDA",
+        "LOCALIZAÇÃO/ENDEREÇO": null,
+        "NOME DO EMPREENDIMENTO": null,
+        "Nº DE UNIDADES HABITACIONAIS": 132,
         "ÁREA TOTAL DA GLEBA/M²": null,
         "DATA DE ENTRADA": 2007,
         "DATA DO CERTIFICADO": null,
-        "LOCALIZAÇÃO/ENDEREÇO": null,
-        "MUNICIPIO": 3530607,
-        "Nº DE UNIDADES HABITACIONAIS": 132,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": null,
-        "PROPRIETARIO": "MKP INCORPORADORA E IMOBILIÁRIA  LTDA",
-        "PROTOCOLO": "PROTOCOLO",
-        "SITUAÇÃO": null
+        "SITUAÇÃO": null,
+        "TIPO DE EMPREENDIMENTO": "HORIZONTAL"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -957,18 +962,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "11846",
         "ANO ENTRADA": null,
+        "MUNICIPIO": "SANTA ISABEL",
+        "PROPRIETARIO": "LÉA CORRÊA PINTO E NORBERT GRUBERGER",
+        "LOCALIZAÇÃO/ENDEREÇO": null,
+        "NOME DO EMPREENDIMENTO": "CHÁCARA PARAÍSO",
+        "Nº DE UNIDADES HABITACIONAIS": 26,
         "ÁREA TOTAL DA GLEBA/M²": null,
         "DATA DE ENTRADA": 2013,
         "DATA DO CERTIFICADO": null,
-        "LOCALIZAÇÃO/ENDEREÇO": null,
-        "MUNICIPIO": 3546801,
-        "Nº DE UNIDADES HABITACIONAIS": 26,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": null,
-        "PROPRIETARIO": "LÉA CORRÊA PINTO E NORBERT GRUBERGER",
-        "PROTOCOLO": "PROTOCOLO",
-        "SITUAÇÃO": "CANCELADO"
+        "SITUAÇÃO": "CANCELADO",
+        "TIPO DE EMPREENDIMENTO": "HORIZONTAL"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -1071,18 +1077,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "10142",
         "ANO ENTRADA": 2011,
+        "MUNICIPIO": "ITAQUAQUECETUBA",
+        "PROPRIETARIO": "MICHELE LEBANI",
+        "LOCALIZAÇÃO/ENDEREÇO": "ESTRADA DO CAMPO LIMPO – JARDIM LEBANI",
+        "NOME DO EMPREENDIMENTO": "RESIDENCIAL JARDIM LEBANI",
+        "Nº DE UNIDADES HABITACIONAIS": 3,
         "ÁREA TOTAL DA GLEBA/M²": "72634.8",
         "DATA DE ENTRADA": 2010,
         "DATA DO CERTIFICADO": "2011-04-19",
-        "LOCALIZAÇÃO/ENDEREÇO": "ESTRADA DO CAMPO LIMPO – JARDIM LEBANI",
-        "MUNICIPIO": 3523107,
-        "Nº DE UNIDADES HABITACIONAIS": 3,
         "Nº DO CERTIFICADO": "2011-04-19",
-        "NOME DO EMPREENDIMENTO": "ESTRADA DO CAMPO LIMPO – JARDIM LEBANI",
-        "PROPRIETARIO": "MICHELE LEBANI",
-        "PROTOCOLO": "PROTOCOLO",
-        "SITUAÇÃO": "CERTIFICADO"
+        "SITUAÇÃO": "CERTIFICADO",
+        "TIPO DE EMPREENDIMENTO": "HORIZONTAL"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -1185,18 +1192,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "17822",
         "ANO ENTRADA": 2022,
+        "MUNICIPIO": "BOITUVA",
+        "PROPRIETARIO": "TÁTIL INCORPORAÇÃO E CONSTRUÇÃO LTDA",
+        "LOCALIZAÇÃO/ENDEREÇO": "AVENIDA PAU-BRASIL – BAIRRO PAU D’ALHO, OU SANTO ANTONIO OU SANTO ANTONIO VELHO, OU AINDA CAMPO DE BOITUVA",
+        "NOME DO EMPREENDIMENTO": "SEM DENOMINAÇÃO",
+        "Nº DE UNIDADES HABITACIONAIS": 23,
         "ÁREA TOTAL DA GLEBA/M²": "121352.85",
         "DATA DE ENTRADA": 2021,
         "DATA DO CERTIFICADO": "2022-11-08",
-        "LOCALIZAÇÃO/ENDEREÇO": "AVENIDA PAU-BRASIL – BAIRRO PAU D’ALHO, OU SANTO ANTONIO OU SANTO ANTONIO VELHO, OU AINDA CAMPO DE BOITUVA",
-        "MUNICIPIO": 3507001,
-        "Nº DE UNIDADES HABITACIONAIS": 23,
         "Nº DO CERTIFICADO": "2022-11-08",
-        "NOME DO EMPREENDIMENTO": "AVENIDA PAU-BRASIL – BAIRRO PAU D’ALHO, OU SANTO ANTONIO OU SANTO ANTONIO VELHO, OU AINDA CAMPO DE BOITUVA",
-        "PROPRIETARIO": "TÁTIL INCORPORAÇÃO E CONSTRUÇÃO LTDA",
-        "PROTOCOLO": "PROTOCOLO",
-        "SITUAÇÃO": "CERTIFICADO"
+        "SITUAÇÃO": "CERTIFICADO",
+        "TIPO DE EMPREENDIMENTO": "HORIZONTAL"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -1551,18 +1559,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "18086",
         "ANO ENTRADA": null,
+        "MUNICIPIO": "SAO ROQUE",
+        "PROPRIETARIO": "JOSE EDUARDO PINA DE CARVALHO",
+        "LOCALIZAÇÃO/ENDEREÇO": "RUA LIBORIO PEREIRA LEITE - S/N - SAO ROQUE - SP",
+        "NOME DO EMPREENDIMENTO": "\"BELVEDERE SAO ROQUE\"",
+        "Nº DE UNIDADES HABITACIONAIS": 16,
         "ÁREA TOTAL DA GLEBA/M²": null,
         "DATA DE ENTRADA": 2022,
         "DATA DO CERTIFICADO": null,
-        "LOCALIZAÇÃO/ENDEREÇO": "RUA LIBORIO PEREIRA LEITE - S/N - SAO ROQUE - SP",
-        "MUNICIPIO": 3550605,
-        "Nº DE UNIDADES HABITACIONAIS": 16,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": "RUA LIBORIO PEREIRA LEITE - S/N - SAO ROQUE - SP",
-        "PROPRIETARIO": "JOSE EDUARDO PINA DE CARVALHO",
-        "PROTOCOLO": "PROTOCOLO",
-        "SITUAÇÃO": "CANCELADO"
+        "SITUAÇÃO": "CANCELADO",
+        "TIPO DE EMPREENDIMENTO": "HORIZONTAL"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -1733,18 +1742,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "18101",
         "ANO ENTRADA": 2022,
+        "MUNICIPIO": "CESARIO LANGE",
+        "PROPRIETARIO": "JUPIRA – MINERAÇÃO E AGRO-PECUÁRIA S.A.",
+        "LOCALIZAÇÃO/ENDEREÇO": "RUA ADRIANO PEREZ, ESQUINA COM A RUA BENEDITO HONORATO SANTANA – BAIRRO TORNINOS",
+        "NOME DO EMPREENDIMENTO": "RESIDENCIAL JARDIM PILON III",
+        "Nº DE UNIDADES HABITACIONAIS": 20,
         "ÁREA TOTAL DA GLEBA/M²": "5874.93",
         "DATA DE ENTRADA": 2022,
         "DATA DO CERTIFICADO": "2022-10-25",
-        "LOCALIZAÇÃO/ENDEREÇO": "RUA ADRIANO PEREZ, ESQUINA COM A RUA BENEDITO HONORATO SANTANA – BAIRRO TORNINOS",
-        "MUNICIPIO": 3511607,
-        "Nº DE UNIDADES HABITACIONAIS": 20,
         "Nº DO CERTIFICADO": "2022-10-25",
-        "NOME DO EMPREENDIMENTO": "RUA ADRIANO PEREZ, ESQUINA COM A RUA BENEDITO HONORATO SANTANA – BAIRRO TORNINOS",
-        "PROPRIETARIO": "JUPIRA – MINERAÇÃO E AGRO-PECUÁRIA S.A.",
-        "PROTOCOLO": "PROTOCOLO",
-        "SITUAÇÃO": "CERTIFICADO"
+        "SITUAÇÃO": "CERTIFICADO",
+        "TIPO DE EMPREENDIMENTO": "HORIZONTAL"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -2219,18 +2229,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "19487",
         "ANO ENTRADA": null,
+        "MUNICIPIO": "SERRA NEGRA",
+        "PROPRIETARIO": "PROJETARE EMPREENDIMENTOS IMOBILIÁRIOS LTDA",
+        "LOCALIZAÇÃO/ENDEREÇO": "Rua CLAUDIO BELINI BARONI - DAS POSSES - SERRA NEGRA - SP",
+        "NOME DO EMPREENDIMENTO": "TERRA ALTA",
+        "Nº DE UNIDADES HABITACIONAIS": 17,
         "ÁREA TOTAL DA GLEBA/M²": null,
         "DATA DE ENTRADA": 2024,
         "DATA DO CERTIFICADO": null,
-        "LOCALIZAÇÃO/ENDEREÇO": "Rua CLAUDIO BELINI BARONI - DAS POSSES - SERRA NEGRA - SP",
-        "MUNICIPIO": 3551603,
-        "Nº DE UNIDADES HABITACIONAIS": 17,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": "Rua CLAUDIO BELINI BARONI - DAS POSSES - SERRA NEGRA - SP",
-        "PROPRIETARIO": "PROJETARE EMPREENDIMENTOS IMOBILIÁRIOS LTDA",
-        "PROTOCOLO": "PROTOCOLO",
-        "SITUAÇÃO": null
+        "SITUAÇÃO": null,
+        "TIPO DE EMPREENDIMENTO": "HORIZONTAL"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -2317,18 +2328,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "19663",
         "ANO ENTRADA": 2026,
+        "MUNICIPIO": "UBATUBA",
+        "PROPRIETARIO": "CONSTRUTORA E INCORPORADORA COMODORO LTDA.",
+        "LOCALIZAÇÃO/ENDEREÇO": "RODOVIA GOVERNADOR MÁRIO COVAS - RODOVIA RIO-SANTOS (BR-101) – QUINHÃO 7-B - BAIRRO ITAGUÁ",
+        "NOME DO EMPREENDIMENTO": "MARIGNY",
+        "Nº DE UNIDADES HABITACIONAIS": 6,
         "ÁREA TOTAL DA GLEBA/M²": "53027.96",
         "DATA DE ENTRADA": 2025,
         "DATA DO CERTIFICADO": "2026-05-12",
-        "LOCALIZAÇÃO/ENDEREÇO": "RODOVIA GOVERNADOR MÁRIO COVAS - RODOVIA RIO-SANTOS (BR-101) – QUINHÃO 7-B - BAIRRO ITAGUÁ",
-        "MUNICIPIO": 3555406,
-        "Nº DE UNIDADES HABITACIONAIS": 6,
         "Nº DO CERTIFICADO": "2026-05-12",
-        "NOME DO EMPREENDIMENTO": "RODOVIA GOVERNADOR MÁRIO COVAS - RODOVIA RIO-SANTOS (BR-101) – QUINHÃO 7-B - BAIRRO ITAGUÁ",
-        "PROPRIETARIO": "CONSTRUTORA E INCORPORADORA COMODORO LTDA.",
-        "PROTOCOLO": "PROTOCOLO",
-        "SITUAÇÃO": "CERTIFICADO"
+        "SITUAÇÃO": "CERTIFICADO",
+        "TIPO DE EMPREENDIMENTO": "HORIZONTAL"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -2363,18 +2375,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "19945",
         "ANO ENTRADA": null,
+        "MUNICIPIO": "CHARQUEADA",
+        "PROPRIETARIO": "Jorge Benedito Verde Favarin",
+        "LOCALIZAÇÃO/ENDEREÇO": "Rodovia Carlos Mauro - SP 191 - CHARQUEADA - SP",
+        "NOME DO EMPREENDIMENTO": "Sem Denominação",
+        "Nº DE UNIDADES HABITACIONAIS": 13,
         "ÁREA TOTAL DA GLEBA/M²": null,
         "DATA DE ENTRADA": 2025,
         "DATA DO CERTIFICADO": null,
-        "LOCALIZAÇÃO/ENDEREÇO": "Rodovia Carlos Mauro - SP 191 - CHARQUEADA - SP",
-        "MUNICIPIO": 3511706,
-        "Nº DE UNIDADES HABITACIONAIS": 13,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": "Rodovia Carlos Mauro - SP 191 - CHARQUEADA - SP",
-        "PROPRIETARIO": "Jorge Benedito Verde Favarin",
-        "PROTOCOLO": "PROTOCOLO",
-        "SITUAÇÃO": null
+        "SITUAÇÃO": null,
+        "TIPO DE EMPREENDIMENTO": "HORIZONTAL"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -2445,18 +2458,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "19959",
         "ANO ENTRADA": 2026,
+        "MUNICIPIO": "PRACINHA",
+        "PROPRIETARIO": "ORGANIZAÇÃO NÃO GOVERNAMENTAL – ONG FUTURO",
+        "LOCALIZAÇÃO/ENDEREÇO": "RUA TEÓFILO FRANCISCO MACHADO, LOTE 02 – CENTRO",
+        "NOME DO EMPREENDIMENTO": "FUTURO LAR",
+        "Nº DE UNIDADES HABITACIONAIS": 27,
         "ÁREA TOTAL DA GLEBA/M²": "7056",
         "DATA DE ENTRADA": 2025,
         "DATA DO CERTIFICADO": "2026-06-30",
-        "LOCALIZAÇÃO/ENDEREÇO": "RUA TEÓFILO FRANCISCO MACHADO, LOTE 02 – CENTRO",
-        "MUNICIPIO": 3540853,
-        "Nº DE UNIDADES HABITACIONAIS": 27,
         "Nº DO CERTIFICADO": "2026-06-30",
-        "NOME DO EMPREENDIMENTO": "RUA TEÓFILO FRANCISCO MACHADO, LOTE 02 – CENTRO",
-        "PROPRIETARIO": "ORGANIZAÇÃO NÃO GOVERNAMENTAL – ONG FUTURO",
-        "PROTOCOLO": "PROTOCOLO",
-        "SITUAÇÃO": "CERTIFICADO"
+        "SITUAÇÃO": "CERTIFICADO",
+        "TIPO DE EMPREENDIMENTO": "HORIZONTAL"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -2491,18 +2505,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "19960",
         "ANO ENTRADA": null,
+        "MUNICIPIO": "UBATUBA",
+        "PROPRIETARIO": " JATOBA INCORPORACAO SPE LTDA.",
+        "LOCALIZAÇÃO/ENDEREÇO": "ESTRADA Acrishio Ceschi - UBATUBA - SP",
+        "NOME DO EMPREENDIMENTO": " Parque Residencial Jatobá.",
+        "Nº DE UNIDADES HABITACIONAIS": 14,
         "ÁREA TOTAL DA GLEBA/M²": null,
         "DATA DE ENTRADA": 2025,
         "DATA DO CERTIFICADO": null,
-        "LOCALIZAÇÃO/ENDEREÇO": "ESTRADA Acrishio Ceschi - UBATUBA - SP",
-        "MUNICIPIO": 3555406,
-        "Nº DE UNIDADES HABITACIONAIS": 14,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": "ESTRADA Acrishio Ceschi - UBATUBA - SP",
-        "PROPRIETARIO": " JATOBA INCORPORACAO SPE LTDA.",
-        "PROTOCOLO": "PROTOCOLO",
-        "SITUAÇÃO": null
+        "SITUAÇÃO": null,
+        "TIPO DE EMPREENDIMENTO": "HORIZONTAL"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -2537,18 +2552,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "19248",
         "ANO ENTRADA": null,
+        "MUNICIPIO": "SAO PAULO",
+        "PROPRIETARIO": "GR1 EMPREENDIMENTO IMOBILIARIO SPE LTDA",
+        "LOCALIZAÇÃO/ENDEREÇO": "AV AULO GUILGUER REIMBERG - SAO PAULO - SP",
+        "NOME DO EMPREENDIMENTO": "Grajaú GR1",
+        "Nº DE UNIDADES HABITACIONAIS": 4,
         "ÁREA TOTAL DA GLEBA/M²": null,
         "DATA DE ENTRADA": 2024,
         "DATA DO CERTIFICADO": null,
-        "LOCALIZAÇÃO/ENDEREÇO": "AV AULO GUILGUER REIMBERG - SAO PAULO - SP",
-        "MUNICIPIO": 3550308,
-        "Nº DE UNIDADES HABITACIONAIS": 4,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": "AV AULO GUILGUER REIMBERG - SAO PAULO - SP",
-        "PROPRIETARIO": "GR1 EMPREENDIMENTO IMOBILIARIO SPE LTDA",
-        "PROTOCOLO": "PROTOCOLO",
-        "SITUAÇÃO": null
+        "SITUAÇÃO": null,
+        "TIPO DE EMPREENDIMENTO": "HORIZONTAL"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -2619,18 +2635,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "19261",
         "ANO ENTRADA": null,
+        "MUNICIPIO": "SERRA NEGRA",
+        "PROPRIETARIO": "PEDRO LUIZ PERONDINI",
+        "LOCALIZAÇÃO/ENDEREÇO": "RUA  Angelo Marchi, - s/n° - SERRA NEGRA - SP",
+        "NOME DO EMPREENDIMENTO": "VALE VERDE",
+        "Nº DE UNIDADES HABITACIONAIS": 51,
         "ÁREA TOTAL DA GLEBA/M²": null,
         "DATA DE ENTRADA": 2024,
         "DATA DO CERTIFICADO": null,
-        "LOCALIZAÇÃO/ENDEREÇO": "RUA  Angelo Marchi, - s/n° - SERRA NEGRA - SP",
-        "MUNICIPIO": 3551603,
-        "Nº DE UNIDADES HABITACIONAIS": 51,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": "RUA  Angelo Marchi, - s/n° - SERRA NEGRA - SP",
-        "PROPRIETARIO": "PEDRO LUIZ PERONDINI",
-        "PROTOCOLO": "PROTOCOLO",
-        "SITUAÇÃO": "CANCELADO"
+        "SITUAÇÃO": "CANCELADO",
+        "TIPO DE EMPREENDIMENTO": "HORIZONTAL"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -2749,18 +2766,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "19475",
         "ANO ENTRADA": null,
+        "MUNICIPIO": "VARGEM GRANDE PAULISTA",
+        "PROPRIETARIO": "CARLOS TADÃO TAKADATI",
+        "LOCALIZAÇÃO/ENDEREÇO": "RUA José Manoel de Almeida - VARGEM GRANDE PAULISTA - SP",
+        "NOME DO EMPREENDIMENTO": "VILLA RICA II",
+        "Nº DE UNIDADES HABITACIONAIS": 1,
         "ÁREA TOTAL DA GLEBA/M²": null,
         "DATA DE ENTRADA": 2024,
         "DATA DO CERTIFICADO": null,
-        "LOCALIZAÇÃO/ENDEREÇO": "RUA José Manoel de Almeida - VARGEM GRANDE PAULISTA - SP",
-        "MUNICIPIO": 3556453,
-        "Nº DE UNIDADES HABITACIONAIS": 1,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": "RUA José Manoel de Almeida - VARGEM GRANDE PAULISTA - SP",
-        "PROPRIETARIO": "CARLOS TADÃO TAKADATI",
-        "PROTOCOLO": "PROTOCOLO",
-        "SITUAÇÃO": "CANCELADO"
+        "SITUAÇÃO": "CANCELADO",
+        "TIPO DE EMPREENDIMENTO": "HORIZONTAL"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -2827,18 +2845,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "20013",
         "ANO ENTRADA": null,
+        "MUNICIPIO": "RIBEIRAO PRETO",
+        "PROPRIETARIO": "REALIZA EMPREENDIMENTO RIBEIRÃO PRETO II SPE LTDA",
+        "LOCALIZAÇÃO/ENDEREÇO": "Avenida HENRY NESTLE - PARQUE DOS LAGOS - RIBEIRAO PRETO - SP",
+        "NOME DO EMPREENDIMENTO": "RESIDENCIAL LIFE TROPICAL",
+        "Nº DE UNIDADES HABITACIONAIS": 1,
         "ÁREA TOTAL DA GLEBA/M²": null,
         "DATA DE ENTRADA": 2025,
         "DATA DO CERTIFICADO": null,
-        "LOCALIZAÇÃO/ENDEREÇO": "Avenida HENRY NESTLE - PARQUE DOS LAGOS - RIBEIRAO PRETO - SP",
-        "MUNICIPIO": 3543402,
-        "Nº DE UNIDADES HABITACIONAIS": 1,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": "Avenida HENRY NESTLE - PARQUE DOS LAGOS - RIBEIRAO PRETO - SP",
-        "PROPRIETARIO": "REALIZA EMPREENDIMENTO RIBEIRÃO PRETO II SPE LTDA",
-        "PROTOCOLO": "PROTOCOLO",
-        "SITUAÇÃO": null
+        "SITUAÇÃO": null,
+        "TIPO DE EMPREENDIMENTO": "HORIZONTAL"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -2905,18 +2924,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "20065",
         "ANO ENTRADA": null,
+        "MUNICIPIO": "PANORAMA",
+        "PROPRIETARIO": "DYONISIO EMPREENDIMENTOS IMOBILIARIOS LTDA",
+        "LOCALIZAÇÃO/ENDEREÇO": "Rua Yolanda Locatelli da Cunha - s/nº - Bela Vista - PANORAMA - SP",
+        "NOME DO EMPREENDIMENTO": "FAZENDA BELA VISTA GLEBA A-5",
+        "Nº DE UNIDADES HABITACIONAIS": 22,
         "ÁREA TOTAL DA GLEBA/M²": null,
         "DATA DE ENTRADA": 2025,
         "DATA DO CERTIFICADO": null,
-        "LOCALIZAÇÃO/ENDEREÇO": "Rua Yolanda Locatelli da Cunha - s/nº - Bela Vista - PANORAMA - SP",
-        "MUNICIPIO": 3535408,
-        "Nº DE UNIDADES HABITACIONAIS": 22,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": "Rua Yolanda Locatelli da Cunha - s/nº - Bela Vista - PANORAMA - SP",
-        "PROPRIETARIO": "DYONISIO EMPREENDIMENTOS IMOBILIARIOS LTDA",
-        "PROTOCOLO": "PROTOCOLO",
-        "SITUAÇÃO": null
+        "SITUAÇÃO": null,
+        "TIPO DE EMPREENDIMENTO": "HORIZONTAL"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -3187,18 +3207,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "20098",
         "ANO ENTRADA": null,
+        "MUNICIPIO": "ITAJU",
+        "PROPRIETARIO": "MARCIO ELI VIDEIRA",
+        "LOCALIZAÇÃO/ENDEREÇO": "Rua do Plebiscito esquina  com a Rua OIindo João Moretto - ITAJU - SP",
+        "NOME DO EMPREENDIMENTO": "SEM DENOMINAÇÃO",
+        "Nº DE UNIDADES HABITACIONAIS": 14,
         "ÁREA TOTAL DA GLEBA/M²": null,
         "DATA DE ENTRADA": 2025,
         "DATA DO CERTIFICADO": null,
-        "LOCALIZAÇÃO/ENDEREÇO": "Rua do Plebiscito esquina  com a Rua OIindo João Moretto - ITAJU - SP",
-        "MUNICIPIO": 3522000,
-        "Nº DE UNIDADES HABITACIONAIS": 14,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": "Rua do Plebiscito esquina  com a Rua OIindo João Moretto - ITAJU - SP",
-        "PROPRIETARIO": "MARCIO ELI VIDEIRA",
-        "PROTOCOLO": "PROTOCOLO",
-        "SITUAÇÃO": null
+        "SITUAÇÃO": null,
+        "TIPO DE EMPREENDIMENTO": "HORIZONTAL"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -3233,18 +3254,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "20158",
         "ANO ENTRADA": null,
+        "MUNICIPIO": null,
+        "PROPRIETARIO": null,
+        "LOCALIZAÇÃO/ENDEREÇO": null,
+        "NOME DO EMPREENDIMENTO": null,
+        "Nº DE UNIDADES HABITACIONAIS": null,
         "ÁREA TOTAL DA GLEBA/M²": null,
         "DATA DE ENTRADA": null,
         "DATA DO CERTIFICADO": null,
-        "LOCALIZAÇÃO/ENDEREÇO": null,
-        "MUNICIPIO": null,
-        "Nº DE UNIDADES HABITACIONAIS": null,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": null,
-        "PROPRIETARIO": null,
-        "PROTOCOLO": null,
-        "SITUAÇÃO": null
+        "SITUAÇÃO": null,
+        "TIPO DE EMPREENDIMENTO": null
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -3279,18 +3301,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "20291",
         "ANO ENTRADA": null,
+        "MUNICIPIO": "SAO PAULO",
+        "PROPRIETARIO": "CBR 189 EMPREENDIMENTOS IMOBILIARIOS LTDA",
+        "LOCALIZAÇÃO/ENDEREÇO": " Avenida  Salim Farah Maluf - 180 - SAO PAULO - SP",
+        "NOME DO EMPREENDIMENTO": "Vivaz Desmembramento Salim Farah Maluf",
+        "Nº DE UNIDADES HABITACIONAIS": 8,
         "ÁREA TOTAL DA GLEBA/M²": null,
         "DATA DE ENTRADA": 2026,
         "DATA DO CERTIFICADO": null,
-        "LOCALIZAÇÃO/ENDEREÇO": " Avenida  Salim Farah Maluf - 180 - SAO PAULO - SP",
-        "MUNICIPIO": 3550308,
-        "Nº DE UNIDADES HABITACIONAIS": 8,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": " Avenida  Salim Farah Maluf - 180 - SAO PAULO - SP",
-        "PROPRIETARIO": "CBR 189 EMPREENDIMENTOS IMOBILIARIOS LTDA",
-        "PROTOCOLO": "PROTOCOLO",
-        "SITUAÇÃO": null
+        "SITUAÇÃO": null,
+        "TIPO DE EMPREENDIMENTO": "HORIZONTAL"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -3337,18 +3360,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "20455",
         "ANO ENTRADA": 2026,
+        "MUNICIPIO": "SAO PAULO",
+        "PROPRIETARIO": "E.D.I. RIO BURITI EMPREENDIMENTOS IMOBILIÁRIOS SPE LTDA.",
+        "LOCALIZAÇÃO/ENDEREÇO": "RUA GUAJARÁS - S/N° - JAÇANÃ",
+        "NOME DO EMPREENDIMENTO": "SEM DENOMINAÇÃO",
+        "Nº DE UNIDADES HABITACIONAIS": 2,
         "ÁREA TOTAL DA GLEBA/M²": "9472.55",
         "DATA DE ENTRADA": 2026,
         "DATA DO CERTIFICADO": "2026-10-06",
-        "LOCALIZAÇÃO/ENDEREÇO": "RUA GUAJARÁS - S/N° - JAÇANÃ",
-        "MUNICIPIO": 3550308,
-        "Nº DE UNIDADES HABITACIONAIS": 2,
         "Nº DO CERTIFICADO": "2026-10-06",
-        "NOME DO EMPREENDIMENTO": "RUA GUAJARÁS - S/N° - JAÇANÃ",
-        "PROPRIETARIO": "E.D.I. RIO BURITI EMPREENDIMENTOS IMOBILIÁRIOS SPE LTDA.",
-        "PROTOCOLO": "PROTOCOLO",
-        "SITUAÇÃO": "CERTIFICADO"
+        "SITUAÇÃO": "CERTIFICADO",
+        "TIPO DE EMPREENDIMENTO": "HORIZONTAL"
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -3387,18 +3411,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "20581",
         "ANO ENTRADA": null,
+        "MUNICIPIO": "SANTA RITA DO PASSA QUATRO",
+        "PROPRIETARIO": "MUNICÍPIO DE SANTA RITA DO PASSA QUATRO",
+        "LOCALIZAÇÃO/ENDEREÇO": "RUA Olinto Carnielli - SANTA RITA DO PASSA QUATRO - SP",
+        "NOME DO EMPREENDIMENTO": "Jornalista Adilson de Freitas",
+        "Nº DE UNIDADES HABITACIONAIS": 51,
         "ÁREA TOTAL DA GLEBA/M²": null,
         "DATA DE ENTRADA": 2026,
         "DATA DO CERTIFICADO": null,
-        "LOCALIZAÇÃO/ENDEREÇO": "RUA Olinto Carnielli - SANTA RITA DO PASSA QUATRO - SP",
-        "MUNICIPIO": 3547502,
-        "Nº DE UNIDADES HABITACIONAIS": 51,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": "RUA Olinto Carnielli - SANTA RITA DO PASSA QUATRO - SP",
-        "PROPRIETARIO": "MUNICÍPIO DE SANTA RITA DO PASSA QUATRO",
-        "PROTOCOLO": "PROTOCOLO",
-        "SITUAÇÃO": null
+        "SITUAÇÃO": null,
+        "TIPO DE EMPREENDIMENTO": null
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -3433,18 +3458,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "20664",
         "ANO ENTRADA": null,
+        "MUNICIPIO": null,
+        "PROPRIETARIO": null,
+        "LOCALIZAÇÃO/ENDEREÇO": null,
+        "NOME DO EMPREENDIMENTO": null,
+        "Nº DE UNIDADES HABITACIONAIS": null,
         "ÁREA TOTAL DA GLEBA/M²": null,
         "DATA DE ENTRADA": null,
         "DATA DO CERTIFICADO": null,
-        "LOCALIZAÇÃO/ENDEREÇO": null,
-        "MUNICIPIO": null,
-        "Nº DE UNIDADES HABITACIONAIS": null,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": null,
-        "PROPRIETARIO": null,
-        "PROTOCOLO": null,
-        "SITUAÇÃO": null
+        "SITUAÇÃO": null,
+        "TIPO DE EMPREENDIMENTO": null
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -3631,18 +3657,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "20665",
         "ANO ENTRADA": null,
+        "MUNICIPIO": null,
+        "PROPRIETARIO": null,
+        "LOCALIZAÇÃO/ENDEREÇO": null,
+        "NOME DO EMPREENDIMENTO": null,
+        "Nº DE UNIDADES HABITACIONAIS": null,
         "ÁREA TOTAL DA GLEBA/M²": null,
         "DATA DE ENTRADA": null,
         "DATA DO CERTIFICADO": null,
-        "LOCALIZAÇÃO/ENDEREÇO": null,
-        "MUNICIPIO": null,
-        "Nº DE UNIDADES HABITACIONAIS": null,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": null,
-        "PROPRIETARIO": null,
-        "PROTOCOLO": null,
-        "SITUAÇÃO": null
+        "SITUAÇÃO": null,
+        "TIPO DE EMPREENDIMENTO": null
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -3757,18 +3784,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "20666",
         "ANO ENTRADA": null,
+        "MUNICIPIO": null,
+        "PROPRIETARIO": null,
+        "LOCALIZAÇÃO/ENDEREÇO": null,
+        "NOME DO EMPREENDIMENTO": null,
+        "Nº DE UNIDADES HABITACIONAIS": null,
         "ÁREA TOTAL DA GLEBA/M²": null,
         "DATA DE ENTRADA": null,
         "DATA DO CERTIFICADO": null,
-        "LOCALIZAÇÃO/ENDEREÇO": null,
-        "MUNICIPIO": null,
-        "Nº DE UNIDADES HABITACIONAIS": null,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": null,
-        "PROPRIETARIO": null,
-        "PROTOCOLO": null,
-        "SITUAÇÃO": null
+        "SITUAÇÃO": null,
+        "TIPO DE EMPREENDIMENTO": null
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -3967,18 +3995,19 @@
     {
       "type": "Feature",
       "properties": {
+        "PROTOCOLO": "20667",
         "ANO ENTRADA": null,
+        "MUNICIPIO": null,
+        "PROPRIETARIO": null,
+        "LOCALIZAÇÃO/ENDEREÇO": null,
+        "NOME DO EMPREENDIMENTO": null,
+        "Nº DE UNIDADES HABITACIONAIS": null,
         "ÁREA TOTAL DA GLEBA/M²": null,
         "DATA DE ENTRADA": null,
         "DATA DO CERTIFICADO": null,
-        "LOCALIZAÇÃO/ENDEREÇO": null,
-        "MUNICIPIO": null,
-        "Nº DE UNIDADES HABITACIONAIS": null,
         "Nº DO CERTIFICADO": null,
-        "NOME DO EMPREENDIMENTO": null,
-        "PROPRIETARIO": null,
-        "PROTOCOLO": null,
-        "SITUAÇÃO": null
+        "SITUAÇÃO": null,
+        "TIPO DE EMPREENDIMENTO": null
       },
       "geometry": {
         "type": "MultiPolygon",
